@@ -1,3 +1,13 @@
+### 4.8.0 [December 4, 2026]
+
+- New: the PDF tools, which run on files you send, with no template. `split_pdf`, `extract_pages`,
+  `rotate_pages`, `encrypt_pdf`, `decrypt_pdf`, `watermark_pdf`, `add_page_numbers`, `compress_pdf`, `flatten_pdf`,
+  `pdf_to_images`, `images_to_pdf` and `pdf_to_text` each start a job on a PDF (or images) you give as a URL, an upload,
+  base64 or a file already in DocSpring. `html_to_pdf` and `markdown_to_pdf` convert HTML or Markdown you send to a PDF.
+  Each returns a job with links to the files it made: `get_job` reads it again, `list_jobs` lists your jobs and
+  `delete_job` deletes one and its files. See [PDF Tools API](https://docspring.com/docs/api-guide/pdf-tools/).
+- New: `Template` has `page_list`, a PDF template's pages in the order its generated PDFs have them (`TemplatePageList`: `source_pages`, the `pages` in order, and the `blank_pages` added), which update_template takes too. Null puts the PDF's pages back in order. Fields' `page` numbers and get_template_page_images follow it, and a blank page's `PageImage` has a null `download_url`.
+
 ### 4.7.0 [November 18, 2026]
 
 - New: support for AI agents that use DocSpring. `ask_support_help` puts a question to DocSpring's AI help, which
@@ -24,6 +34,11 @@
 - New: `SubmissionFiles` has `signing_manifest`, the audit data behind a signed submission's audit trail, as JSON.
 - Changed: without `expires_in`, a submission follows its template's expiry, or your account's data retention settings
   when the template doesn't override them, and a combined PDF follows your account's settings.
+- New: `Template` has `markdown`, whether an HTML template's body is written in Markdown (GitHub Flavored Markdown,
+  which can also hold HTML), which create_template and update_template take too.
+- New: `Template` has `html_engine`, what renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much
+  faster) or `chromium` (headless Chrome, which runs JavaScript), which create_template and update_template take too.
+  Other values are refused.
 - New: `Template` has `form_sections_in_order`, whether a web form with sections makes people fill them out in order, which create_template and update_template take too.
 - New: `Template` has `continue_before_optional_fields`, whether visual forms and signature requests show Continue
   next to Next as soon as the required fields are filled in (on by default), which create_template and update_template take too.

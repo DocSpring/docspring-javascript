@@ -84,6 +84,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property page_list (base name: "page_list")', function() {
+      // uncomment below and update the code to test the property page_list
+      //var instance = new DocSpring.UpdateTemplateRequest();
+      //expect(instance).to.be();
+    });
+
     it('should have the property add_signature_request_submission_id_footers (base name: "add_signature_request_submission_id_footers")', function() {
       // uncomment below and update the code to test the property add_signature_request_submission_id_footers
       //var instance = new DocSpring.UpdateTemplateRequest();
@@ -362,6 +368,18 @@
 
     it('should have the property html_escape_data (base name: "html_escape_data")', function() {
       // uncomment below and update the code to test the property html_escape_data
+      //var instance = new DocSpring.UpdateTemplateRequest();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property markdown (base name: "markdown")', function() {
+      // uncomment below and update the code to test the property markdown
+      //var instance = new DocSpring.UpdateTemplateRequest();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property html_engine (base name: "html_engine")', function() {
+      // uncomment below and update the code to test the property html_engine
       //var instance = new DocSpring.UpdateTemplateRequest();
       //expect(instance).to.be();
     });

@@ -17,7 +17,7 @@ import PageFormat from './PageFormat';
 /**
  * The HtmlEngineOptions model module.
  * @module model/HtmlEngineOptions
- * @version 4.7.0
+ * @version 4.8.0
  */
 class HtmlEngineOptions {
     /**
@@ -27,7 +27,7 @@ class HtmlEngineOptions {
      * @param format {module:model/PageFormat} The paper size. `Custom` uses `width` and `height`.
      * @param scale {Number} How much to scale the page, from 0.1 to 2, such as `0.8`. `1` prints it at its normal size.
      * @param landscape {Boolean} Print pages in landscape orientation.
-     * @param print_background {Boolean} Print background colors and images.
+     * @param print_background {Boolean} Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
      * @param margin_top {String} The top margin, with a unit, such as `1in` or `20mm`. The top and bottom margins together must be less than the page's height.
      * @param margin_bottom {String} The bottom margin, with a unit.
      * @param margin_left {String} The left margin, with a unit. The left and right margins together must be less than the page's width.
@@ -175,7 +175,7 @@ HtmlEngineOptions.prototype['scale'] = undefined;
 HtmlEngineOptions.prototype['landscape'] = undefined;
 
 /**
- * Print background colors and images.
+ * Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
  * @member {Boolean} print_background
  */
 HtmlEngineOptions.prototype['print_background'] = undefined;

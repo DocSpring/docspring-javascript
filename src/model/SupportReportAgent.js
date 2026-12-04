@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SupportReportAgent model module.
  * @module model/SupportReportAgent
- * @version 4.7.0
+ * @version 4.8.0
  */
 class SupportReportAgent {
     /**

@@ -17,7 +17,7 @@ import SupportHelpTurnRole from './SupportHelpTurnRole';
 /**
  * The SupportHelpTurn model module.
  * @module model/SupportHelpTurn
- * @version 4.7.0
+ * @version 4.8.0
  */
 class SupportHelpTurn {
     /**

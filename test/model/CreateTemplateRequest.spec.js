@@ -360,6 +360,18 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property markdown (base name: "markdown")', function() {
+      // uncomment below and update the code to test the property markdown
+      //var instance = new DocSpring.CreateTemplateRequest();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property html_engine (base name: "html_engine")', function() {
+      // uncomment below and update the code to test the property html_engine
+      //var instance = new DocSpring.CreateTemplateRequest();
+      //expect(instance).to.be();
+    });
+
     it('should have the property layout (base name: "layout")', function() {
       // uncomment below and update the code to test the property layout
       //var instance = new DocSpring.CreateTemplateRequest();

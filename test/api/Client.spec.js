@@ -48,6 +48,16 @@
   }
 
   describe('Client', function() {
+    describe('addPageNumbers', function() {
+      it('should call addPageNumbers successfully', function(done) {
+        //uncomment below and update the code to test addPageNumbers
+        //instance.addPageNumbers(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('addTemplateFields', function() {
       it('should call addTemplateFields successfully', function(done) {
         //uncomment below and update the code to test addTemplateFields
@@ -62,6 +72,16 @@
       it('should call askSupportHelp successfully', function(done) {
         //uncomment below and update the code to test askSupportHelp
         //instance.askSupportHelp(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('compressPdf', function() {
+      it('should call compressPdf successfully', function(done) {
+        //uncomment below and update the code to test compressPdf
+        //instance.compressPdf(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -208,6 +228,16 @@
         done();
       });
     });
+    describe('decryptPdf', function() {
+      it('should call decryptPdf successfully', function(done) {
+        //uncomment below and update the code to test decryptPdf
+        //instance.decryptPdf(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('deleteAccountEmailAction', function() {
       it('should call deleteAccountEmailAction successfully', function(done) {
         //uncomment below and update the code to test deleteAccountEmailAction
@@ -268,6 +298,16 @@
         done();
       });
     });
+    describe('deleteJob', function() {
+      it('should call deleteJob successfully', function(done) {
+        //uncomment below and update the code to test deleteJob
+        //instance.deleteJob(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('deleteTemplate', function() {
       it('should call deleteTemplate successfully', function(done) {
         //uncomment below and update the code to test deleteTemplate
@@ -288,6 +328,16 @@
         done();
       });
     });
+    describe('encryptPdf', function() {
+      it('should call encryptPdf successfully', function(done) {
+        //uncomment below and update the code to test encryptPdf
+        //instance.encryptPdf(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('expireCombinedPdf', function() {
       it('should call expireCombinedPdf successfully', function(done) {
         //uncomment below and update the code to test expireCombinedPdf
@@ -302,6 +352,26 @@
       it('should call expireSubmission successfully', function(done) {
         //uncomment below and update the code to test expireSubmission
         //instance.expireSubmission(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('extractPages', function() {
+      it('should call extractPages successfully', function(done) {
+        //uncomment below and update the code to test extractPages
+        //instance.extractPages(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('flattenPdf', function() {
+      it('should call flattenPdf successfully', function(done) {
+        //uncomment below and update the code to test flattenPdf
+        //instance.flattenPdf(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -382,6 +452,16 @@
       it('should call getFolder successfully', function(done) {
         //uncomment below and update the code to test getFolder
         //instance.getFolder(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('getJob', function() {
+      it('should call getJob successfully', function(done) {
+        //uncomment below and update the code to test getJob
+        //instance.getJob(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -518,6 +598,26 @@
         done();
       });
     });
+    describe('htmlToPdf', function() {
+      it('should call htmlToPdf successfully', function(done) {
+        //uncomment below and update the code to test htmlToPdf
+        //instance.htmlToPdf(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('imagesToPdf', function() {
+      it('should call imagesToPdf successfully', function(done) {
+        //uncomment below and update the code to test imagesToPdf
+        //instance.imagesToPdf(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('listAccountEmailActions', function() {
       it('should call listAccountEmailActions successfully', function(done) {
         //uncomment below and update the code to test listAccountEmailActions
@@ -572,6 +672,16 @@
       it('should call listFolders successfully', function(done) {
         //uncomment below and update the code to test listFolders
         //instance.listFolders(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('listJobs', function() {
+      it('should call listJobs successfully', function(done) {
+        //uncomment below and update the code to test listJobs
+        //instance.listJobs(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -638,6 +748,16 @@
         done();
       });
     });
+    describe('markdownToPdf', function() {
+      it('should call markdownToPdf successfully', function(done) {
+        //uncomment below and update the code to test markdownToPdf
+        //instance.markdownToPdf(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('moveFolder', function() {
       it('should call moveFolder successfully', function(done) {
         //uncomment below and update the code to test moveFolder
@@ -662,6 +782,26 @@
       it('should call openSupportTicket successfully', function(done) {
         //uncomment below and update the code to test openSupportTicket
         //instance.openSupportTicket(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('pdfToImages', function() {
+      it('should call pdfToImages successfully', function(done) {
+        //uncomment below and update the code to test pdfToImages
+        //instance.pdfToImages(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('pdfToText', function() {
+      it('should call pdfToText successfully', function(done) {
+        //uncomment below and update the code to test pdfToText
+        //instance.pdfToText(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -728,6 +868,16 @@
         done();
       });
     });
+    describe('rotatePages', function() {
+      it('should call rotatePages successfully', function(done) {
+        //uncomment below and update the code to test rotatePages
+        //instance.rotatePages(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('sendAccountEmailActionTestEmail', function() {
       it('should call sendAccountEmailActionTestEmail successfully', function(done) {
         //uncomment below and update the code to test sendAccountEmailActionTestEmail
@@ -752,6 +902,16 @@
       it('should call sendSupportFeedback successfully', function(done) {
         //uncomment below and update the code to test sendSupportFeedback
         //instance.sendSupportFeedback(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('splitPdf', function() {
+      it('should call splitPdf successfully', function(done) {
+        //uncomment below and update the code to test splitPdf
+        //instance.splitPdf(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -882,6 +1042,16 @@
       it('should call verifyEmailDomain successfully', function(done) {
         //uncomment below and update the code to test verifyEmailDomain
         //instance.verifyEmailDomain(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('watermarkPdf', function() {
+      it('should call watermarkPdf successfully', function(done) {
+        //uncomment below and update the code to test watermarkPdf
+        //instance.watermarkPdf(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

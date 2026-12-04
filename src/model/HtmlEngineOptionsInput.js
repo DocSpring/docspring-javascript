@@ -17,7 +17,7 @@ import PageFormat from './PageFormat';
 /**
  * The HtmlEngineOptionsInput model module.
  * @module model/HtmlEngineOptionsInput
- * @version 4.7.0
+ * @version 4.8.0
  */
 class HtmlEngineOptionsInput {
     /**
@@ -153,7 +153,7 @@ HtmlEngineOptionsInput.prototype['scale'] = undefined;
 HtmlEngineOptionsInput.prototype['landscape'] = undefined;
 
 /**
- * Print background colors and images.
+ * Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
  * @member {Boolean} print_background
  */
 HtmlEngineOptionsInput.prototype['print_background'] = undefined;

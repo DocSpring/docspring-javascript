@@ -23,12 +23,14 @@ import TemplateDefaultsInput from './TemplateDefaultsInput';
 import TemplateFieldDependencyInput from './TemplateFieldDependencyInput';
 import TemplateFormMode from './TemplateFormMode';
 import TemplateFormSectionInput from './TemplateFormSectionInput';
+import TemplateHTMLEngine from './TemplateHTMLEngine';
+import TemplatePageListInput from './TemplatePageListInput';
 import TemplateSignerRoleInput from './TemplateSignerRoleInput';
 
 /**
  * The UpdateTemplateRequest model module.
  * @module model/UpdateTemplateRequest
- * @version 4.7.0
+ * @version 4.8.0
  */
 class UpdateTemplateRequest {
     /**
@@ -74,6 +76,9 @@ class UpdateTemplateRequest {
             }
             if (data.hasOwnProperty('locked')) {
                 obj['locked'] = ApiClient.convertToType(data['locked'], 'Boolean');
+            }
+            if (data.hasOwnProperty('page_list')) {
+                obj['page_list'] = ApiClient.convertToType(data['page_list'], TemplatePageListInput);
             }
             if (data.hasOwnProperty('add_signature_request_submission_id_footers')) {
                 obj['add_signature_request_submission_id_footers'] = ApiClient.convertToType(data['add_signature_request_submission_id_footers'], 'Boolean');
@@ -216,6 +221,12 @@ class UpdateTemplateRequest {
             if (data.hasOwnProperty('html_escape_data')) {
                 obj['html_escape_data'] = ApiClient.convertToType(data['html_escape_data'], 'Boolean');
             }
+            if (data.hasOwnProperty('markdown')) {
+                obj['markdown'] = ApiClient.convertToType(data['markdown'], 'Boolean');
+            }
+            if (data.hasOwnProperty('html_engine')) {
+                obj['html_engine'] = ApiClient.convertToType(data['html_engine'], TemplateHTMLEngine);
+            }
             if (data.hasOwnProperty('layout')) {
                 obj['layout'] = ApiClient.convertToType(data['layout'], {'String': Object});
             }
@@ -246,6 +257,10 @@ class UpdateTemplateRequest {
         // ensure the json data is a string
         if (data['parent_folder_id'] && !(typeof data['parent_folder_id'] === 'string' || data['parent_folder_id'] instanceof String)) {
             throw new Error("Expected the field `parent_folder_id` to be a primitive type in the JSON string but got " + data['parent_folder_id']);
+        }
+        // validate the optional field `page_list`
+        if (data['page_list']) { // data not null
+          TemplatePageListInput.validateJSON(data['page_list']);
         }
         // ensure the json data is an array
         if (!Array.isArray(data['embed_domains'])) {
@@ -407,6 +422,12 @@ UpdateTemplateRequest.prototype['parent_folder_id'] = undefined;
  * @member {Boolean} locked
  */
 UpdateTemplateRequest.prototype['locked'] = undefined;
+
+/**
+ * A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.
+ * @member {module:model/TemplatePageListInput} page_list
+ */
+UpdateTemplateRequest.prototype['page_list'] = undefined;
 
 /**
  * Print the submission ID in the footer of each page of PDFs signed through signature requests.
@@ -685,10 +706,22 @@ UpdateTemplateRequest.prototype['footer_html'] = undefined;
 UpdateTemplateRequest.prototype['html_engine_options'] = undefined;
 
 /**
- * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+ * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
  * @member {Boolean} html_escape_data
  */
 UpdateTemplateRequest.prototype['html_escape_data'] = undefined;
+
+/**
+ * Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+ * @member {Boolean} markdown
+ */
+UpdateTemplateRequest.prototype['markdown'] = undefined;
+
+/**
+ * What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+ * @member {module:model/TemplateHTMLEngine} html_engine
+ */
+UpdateTemplateRequest.prototype['html_engine'] = undefined;
 
 /**
  * A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.

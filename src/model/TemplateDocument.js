@@ -20,7 +20,7 @@ import TemplatePageProcessingStatus from './TemplatePageProcessingStatus';
 /**
  * The TemplateDocument model module.
  * @module model/TemplateDocument
- * @version 4.7.0
+ * @version 4.8.0
  */
 class TemplateDocument {
     /**
@@ -33,7 +33,7 @@ class TemplateDocument {
      * @param page_count {Number} 0 until the PDF has been processed. 0 for a Word document, whose pages depend on the data.
      * @param md5 {String} The MD5 hash of the PDF. Null for a Word document.
      * @param field_reimport_state {module:model/FieldReimportState} Whether the fields are being re-imported from this PDF (`reimport_fields` when the PDF was replaced): `requested` while DocSpring processes the PDF, then `imported`, or `no_fields` when the PDF had no fillable fields and the template kept its fields. `none` when no re-import was asked for, or when it couldn't run (the PDF couldn't be processed, or the template was locked or published while it was).
-     * @param page_dimensions {Array.<Array.<Number>>} Each page's width and height in PDF points. Null until the PDF has been processed.
+     * @param page_dimensions {Array.<Array.<Number>>} The width and height in PDF points of each page of the PDF, in the PDF's own order: with a `page_list`, page 1 of the generated PDFs is the page `page_list.pages[0]` names. Null until the PDF has been processed.
      * @param has_fillable_fields {Boolean} Whether the PDF has fillable form fields. Null until DocSpring has read the PDF, and for a Word document.
      * @param page_processing_statuses {Array.<module:model/TemplatePageProcessingStatus>} How processing is going on each page, in page order: its image, and its fields when DocSpring sets them up (`detect_fields` when the template was created). `state` becomes `processed` once every page is done. Empty until DocSpring has read the PDF, for PDFs uploaded before DocSpring recorded page statuses, and for a Word document.
      * @param field_logic_status {module:model/TemplateFieldLogicStatus} AI field setup's last step, which reads the whole form once every page is done and can still rename fields and add conditional logic and required fields: `pending` or `processing` until it finishes, then `processed`, `failed` or `skipped`. Null until every page is done, and when there's no logic step to run (`field_logic` is `none`, or the PDF has no fields). Null for a Word document.
@@ -208,7 +208,7 @@ TemplateDocument.prototype['md5'] = undefined;
 TemplateDocument.prototype['field_reimport_state'] = undefined;
 
 /**
- * Each page's width and height in PDF points. Null until the PDF has been processed.
+ * The width and height in PDF points of each page of the PDF, in the PDF's own order: with a `page_list`, page 1 of the generated PDFs is the page `page_list.pages[0]` names. Null until the PDF has been processed.
  * @member {Array.<Array.<Number>>} page_dimensions
  */
 TemplateDocument.prototype['page_dimensions'] = undefined;

@@ -17,14 +17,14 @@ import SupportHelpTurn from './SupportHelpTurn';
 /**
  * The AskSupportHelpRequest model module.
  * @module model/AskSupportHelpRequest
- * @version 4.7.0
+ * @version 4.8.0
  */
 class AskSupportHelpRequest {
     /**
      * Constructs a new <code>AskSupportHelpRequest</code>.
      * A question about DocSpring. Never include secrets, credentials or your users' data.
      * @alias module:model/AskSupportHelpRequest
-     * @param question {String} What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.
+     * @param question {String} What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`.
      */
     constructor(question) { 
         
@@ -111,7 +111,7 @@ class AskSupportHelpRequest {
 AskSupportHelpRequest.RequiredProperties = ["question"];
 
 /**
- * What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.
+ * What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`.
  * @member {String} question
  */
 AskSupportHelpRequest.prototype['question'] = undefined;

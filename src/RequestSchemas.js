@@ -1,6 +1,128 @@
 // API v2's request schemas (api_clients/scripts/extract_request_schemas), for RequestValidator.js
 export default {
   "operations": {
+    "addPageNumbers": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "position": {
+              "type": "string",
+              "enum": [
+                "bottom_center",
+                "bottom_left",
+                "bottom_right",
+                "top_center",
+                "top_left",
+                "top_right"
+              ]
+            },
+            "font_size": {
+              "type": "number",
+              "minimum": 6,
+              "maximum": 72
+            },
+            "start_at": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "addTemplateFields": {
       "body": {
         "mediaType": "application/json",
@@ -732,6 +854,95 @@ export default {
               }
             }
           },
+          "additionalProperties": false
+        }
+      }
+    },
+    "compressPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            }
+          },
+          "required": [
+            "input"
+          ],
           "additionalProperties": false
         }
       }
@@ -2509,6 +2720,16 @@ export default {
             "html_escape_data": {
               "type": "boolean"
             },
+            "markdown": {
+              "type": "boolean"
+            },
+            "html_engine": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "chromium"
+              ]
+            },
             "layout": {
               "type": [
                 "object",
@@ -2646,6 +2867,8 @@ export default {
                   "signature_request.email_bounced",
                   "combined_pdf.processed",
                   "combined_pdf.failed",
+                  "job.processed",
+                  "job.failed",
                   "submission_batch.processed",
                   "submission_batch.failed",
                   "submission.created",
@@ -2653,6 +2876,7 @@ export default {
                   "submission.expired",
                   "signature_request.updated",
                   "combined_pdf.expired",
+                  "job.expired",
                   "template.created",
                   "template.updated",
                   "template.deleted",
@@ -2728,12 +2952,107 @@ export default {
         }
       }
     },
+    "decryptPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 127
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "deleteAccountEmailAction": {},
     "deleteCustomFile": {},
     "deleteEmailAction": {},
     "deleteEmailActionCustomization": {},
     "deleteEmailDomain": {},
     "deleteFolder": {},
+    "deleteJob": {},
     "deleteTemplate": {
       "query": {
         "version": {
@@ -2747,8 +3066,311 @@ export default {
       }
     },
     "deleteWebhook": {},
+    "encryptPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "user_password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 127
+            },
+            "owner_password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 127
+            },
+            "permissions": {
+              "type": "object",
+              "properties": {
+                "print": {
+                  "type": "boolean"
+                },
+                "copy": {
+                  "type": "boolean"
+                },
+                "modify": {
+                  "type": "boolean"
+                },
+                "annotate": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "expireCombinedPdf": {},
     "expireSubmission": {},
+    "extractPages": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "flattenPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "generateSubmissionFiles": {
       "query": {
         "wait": {
@@ -2793,6 +3415,7 @@ export default {
     "getEmailAction": {},
     "getEmailDomain": {},
     "getFolder": {},
+    "getJob": {},
     "getPresignUrl": {},
     "getSignatureRequest": {},
     "getSubmission": {},
@@ -2905,6 +3528,280 @@ export default {
       }
     },
     "getWebhook": {},
+    "htmlToPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "html": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10485760
+            },
+            "engine": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "chromium"
+              ]
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 2
+            },
+            "header_html": {
+              "type": "string",
+              "maxLength": 100000
+            },
+            "footer_html": {
+              "type": "string",
+              "maxLength": 100000
+            },
+            "page_size": {
+              "type": "string",
+              "enum": [
+                "Letter",
+                "Legal",
+                "Tabloid",
+                "Ledger",
+                "CR80",
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6"
+              ]
+            },
+            "width": {
+              "type": "string",
+              "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+              "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+            },
+            "height": {
+              "type": "string",
+              "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+              "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+            },
+            "landscape": {
+              "type": "boolean"
+            },
+            "margin": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "top": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "right": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "bottom": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "left": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                }
+              }
+            },
+            "print_background": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "imagesToPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "inputs": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomFileJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/SubmissionJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CombinedPdfJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/JobFileJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UploadJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/UrlJobSource"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Base64JobSource"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": [
+                    [
+                      "custom_file",
+                      "#/components/schemas/CustomFileJobSource"
+                    ],
+                    [
+                      "submission",
+                      "#/components/schemas/SubmissionJobSource"
+                    ],
+                    [
+                      "combined_pdf",
+                      "#/components/schemas/CombinedPdfJobSource"
+                    ],
+                    [
+                      "job",
+                      "#/components/schemas/JobFileJobSource"
+                    ],
+                    [
+                      "upload",
+                      "#/components/schemas/UploadJobSource"
+                    ],
+                    [
+                      "url",
+                      "#/components/schemas/UrlJobSource"
+                    ],
+                    [
+                      "base64",
+                      "#/components/schemas/Base64JobSource"
+                    ]
+                  ]
+                }
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "page_size": {
+              "type": "string",
+              "enum": [
+                "fit",
+                "letter",
+                "legal",
+                "a3",
+                "a4",
+                "a5"
+              ]
+            }
+          },
+          "required": [
+            "inputs"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "listAccountEmailActions": {
       "query": {
         "limit": {
@@ -3013,6 +3910,48 @@ export default {
             "type": "string",
             "pattern": "[^ \t\n\u000b\f\r   -     　]",
             "x-pattern-message": "can't be blank"
+          }
+        },
+        "limit": {
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "cursor": {
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          }
+        }
+      }
+    },
+    "listJobs": {
+      "query": {
+        "operation": {
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "split_pdf",
+              "extract_pages",
+              "rotate_pages",
+              "encrypt_pdf",
+              "decrypt_pdf",
+              "watermark_pdf",
+              "add_page_numbers",
+              "compress_pdf",
+              "flatten_pdf",
+              "pdf_to_images",
+              "images_to_pdf",
+              "pdf_to_text",
+              "html_to_pdf",
+              "markdown_to_pdf"
+            ]
           }
         },
         "limit": {
@@ -3299,6 +4238,8 @@ export default {
               "signature_request.email_bounced",
               "combined_pdf.processed",
               "combined_pdf.failed",
+              "job.processed",
+              "job.failed",
               "submission_batch.processed",
               "submission_batch.failed",
               "submission.created",
@@ -3306,6 +4247,7 @@ export default {
               "submission.expired",
               "signature_request.updated",
               "combined_pdf.expired",
+              "job.expired",
               "template.created",
               "template.updated",
               "template.deleted",
@@ -3368,6 +4310,168 @@ export default {
             "pattern": "[^ \t\n\u000b\f\r   -     　]",
             "x-pattern-message": "can't be blank"
           }
+        }
+      }
+    },
+    "markdownToPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "header_html": {
+              "type": "string",
+              "maxLength": 100000
+            },
+            "footer_html": {
+              "type": "string",
+              "maxLength": 100000
+            },
+            "page_size": {
+              "type": "string",
+              "enum": [
+                "Letter",
+                "Legal",
+                "Tabloid",
+                "Ledger",
+                "CR80",
+                "A0",
+                "A1",
+                "A2",
+                "A3",
+                "A4",
+                "A5",
+                "A6"
+              ]
+            },
+            "width": {
+              "type": "string",
+              "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+              "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+            },
+            "height": {
+              "type": "string",
+              "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+              "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+            },
+            "landscape": {
+              "type": "boolean"
+            },
+            "margin": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "top": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "right": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "bottom": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                },
+                "left": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{1,6})?(in|cm|mm|px)$",
+                  "x-pattern-message": "must be a length in in, cm, mm or px, like 8.5in or 210mm"
+                }
+              }
+            },
+            "print_background": {
+              "type": "boolean"
+            },
+            "markdown": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10485760
+            },
+            "css": {
+              "type": "string",
+              "maxLength": 1000000
+            }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -3551,6 +4655,215 @@ export default {
         }
       }
     },
+    "pdfToImages": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "png",
+                "jpg"
+              ]
+            },
+            "dpi": {
+              "type": "integer",
+              "minimum": 36,
+              "maximum": 300
+            },
+            "quality": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "pdfToText": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "publishTemplateVersion": {
       "body": {
         "mediaType": "application/json",
@@ -3688,6 +5001,112 @@ export default {
               "x-pattern-message": "must be a published version like 1.2.3 or 1"
             }
           },
+          "additionalProperties": false
+        }
+      }
+    },
+    "rotatePages": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "angle": {
+              "type": "integer",
+              "enum": [
+                90,
+                180,
+                270,
+                -90
+              ]
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input",
+            "angle"
+          ],
           "additionalProperties": false
         }
       }
@@ -3841,6 +5260,112 @@ export default {
               "additionalProperties": false
             }
           },
+          "additionalProperties": false
+        }
+      }
+    },
+    "splitPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "pages_per_file": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "ranges": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+                "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+              }
+            }
+          },
+          "required": [
+            "input"
+          ],
           "additionalProperties": false
         }
       }
@@ -4596,6 +6121,56 @@ export default {
             "locked": {
               "type": "boolean"
             },
+            "page_list": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "required": [
+                "source_pages",
+                "pages",
+                "blank_pages"
+              ],
+              "properties": {
+                "source_pages": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "pages": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "blank_pages": {
+                  "type": "array",
+                  "maxItems": 500,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "width",
+                      "height"
+                    ],
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "minimum": 72,
+                        "maximum": 14400
+                      },
+                      "height": {
+                        "type": "number",
+                        "minimum": 72,
+                        "maximum": 14400
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
             "add_signature_request_submission_id_footers": {
               "type": "boolean"
             },
@@ -5327,6 +6902,16 @@ export default {
             },
             "html_escape_data": {
               "type": "boolean"
+            },
+            "markdown": {
+              "type": "boolean"
+            },
+            "html_engine": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "chromium"
+              ]
             },
             "layout": {
               "type": [
@@ -6104,6 +7689,8 @@ export default {
                   "signature_request.email_bounced",
                   "combined_pdf.processed",
                   "combined_pdf.failed",
+                  "job.processed",
+                  "job.failed",
                   "submission_batch.processed",
                   "submission_batch.failed",
                   "submission.created",
@@ -6111,6 +7698,7 @@ export default {
                   "submission.expired",
                   "signature_request.updated",
                   "combined_pdf.expired",
+                  "job.expired",
                   "template.created",
                   "template.updated",
                   "template.deleted",
@@ -6551,7 +8139,136 @@ export default {
         }
       }
     },
-    "verifyEmailDomain": {}
+    "verifyEmailDomain": {},
+    "watermarkPdf": {
+      "query": {
+        "wait": {
+          "required": false,
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      },
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CustomFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/SubmissionJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/CombinedPdfJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/JobFileJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UploadJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/UrlJobSource"
+                },
+                {
+                  "$ref": "#/components/schemas/Base64JobSource"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": [
+                  [
+                    "custom_file",
+                    "#/components/schemas/CustomFileJobSource"
+                  ],
+                  [
+                    "submission",
+                    "#/components/schemas/SubmissionJobSource"
+                  ],
+                  [
+                    "combined_pdf",
+                    "#/components/schemas/CombinedPdfJobSource"
+                  ],
+                  [
+                    "job",
+                    "#/components/schemas/JobFileJobSource"
+                  ],
+                  [
+                    "upload",
+                    "#/components/schemas/UploadJobSource"
+                  ],
+                  [
+                    "url",
+                    "#/components/schemas/UrlJobSource"
+                  ],
+                  [
+                    "base64",
+                    "#/components/schemas/Base64JobSource"
+                  ]
+                ]
+              }
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "expires_in": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 315360000
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "font_size": {
+              "type": "number",
+              "minimum": 6,
+              "maximum": 300
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "x-pattern-message": "must be a 6-digit hex color with #, like #FF0000"
+            },
+            "opacity": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1
+            },
+            "angle": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "layer": {
+              "type": "string",
+              "enum": [
+                "over",
+                "under"
+              ]
+            },
+            "pages": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "pattern": "^ *(\\d+|z)( *- *(\\d+|z))?( *, *(\\d+|z)( *- *(\\d+|z))?)* *$",
+              "x-pattern-message": "must be pages and ranges of pages, like 1-3,5 (z is the last page)"
+            }
+          },
+          "required": [
+            "input",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
   },
   "routes": {
     "DELETE /combined_pdfs/{combined_pdf_id}": "expireCombinedPdf",
@@ -6559,6 +8276,7 @@ export default {
     "DELETE /email_actions/{email_action_id}": "deleteAccountEmailAction",
     "DELETE /email_domains/{email_domain_id}": "deleteEmailDomain",
     "DELETE /folders/{folder_id}": "deleteFolder",
+    "DELETE /jobs/{job_id}": "deleteJob",
     "DELETE /submissions/{submission_id}": "expireSubmission",
     "DELETE /templates/{template_id}": "deleteTemplate",
     "DELETE /templates/{template_id}/email_actions/{email_action_id}": "deleteEmailAction",
@@ -6575,6 +8293,8 @@ export default {
     "GET /email_domains/{email_domain_id}": "getEmailDomain",
     "GET /folders": "listFolders",
     "GET /folders/{folder_id}": "getFolder",
+    "GET /jobs": "listJobs",
+    "GET /jobs/{job_id}": "getJob",
     "GET /signature_requests/{signature_request_id}": "getSignatureRequest",
     "GET /submissions": "listSubmissions",
     "GET /submissions/batches/{submission_batch_id}": "getSubmissionBatch",
@@ -6605,6 +8325,20 @@ export default {
     "POST /folders": "createFolder",
     "POST /folders/{folder_id}/move": "moveFolder",
     "POST /folders/{folder_id}/rename": "renameFolder",
+    "POST /jobs/add_page_numbers": "addPageNumbers",
+    "POST /jobs/compress_pdf": "compressPdf",
+    "POST /jobs/decrypt_pdf": "decryptPdf",
+    "POST /jobs/encrypt_pdf": "encryptPdf",
+    "POST /jobs/extract_pages": "extractPages",
+    "POST /jobs/flatten_pdf": "flattenPdf",
+    "POST /jobs/html_to_pdf": "htmlToPdf",
+    "POST /jobs/images_to_pdf": "imagesToPdf",
+    "POST /jobs/markdown_to_pdf": "markdownToPdf",
+    "POST /jobs/pdf_to_images": "pdfToImages",
+    "POST /jobs/pdf_to_text": "pdfToText",
+    "POST /jobs/rotate_pages": "rotatePages",
+    "POST /jobs/split_pdf": "splitPdf",
+    "POST /jobs/watermark_pdf": "watermarkPdf",
     "POST /signature_requests/{signature_request_id}/events": "createSignatureRequestEvent",
     "POST /signature_requests/{signature_request_id}/tokens": "createSignatureRequestToken",
     "POST /submissions/batches": "createSubmissionBatch",
@@ -6641,6 +8375,66 @@ export default {
   },
   "components": {
     "schemas": {
+      "Base64JobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "data"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "base64"
+          },
+          "data": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "id": "isn't used by 'base64' inputs. Remove it",
+          "file": "isn't used by 'base64' inputs. Remove it",
+          "cache_id": "isn't used by 'base64' inputs. Remove it",
+          "url": "isn't used by 'base64' inputs. Remove it"
+        }
+      },
+      "CombinedPdfJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "combined_pdf"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "file": "isn't used by 'combined_pdf' inputs. Remove it",
+          "cache_id": "isn't used by 'combined_pdf' inputs. Remove it",
+          "url": "isn't used by 'combined_pdf' inputs. Remove it",
+          "data": "isn't used by 'combined_pdf' inputs. Remove it"
+        }
+      },
       "CombinedPdfSourcePdf": {
         "type": "object",
         "required": [
@@ -6663,6 +8457,37 @@ export default {
           "url": "isn't used by 'combined_pdf' source PDFs. Remove it",
           "template_version": "isn't used by 'combined_pdf' source PDFs. Remove it",
           "processed": "isn't used by 'combined_pdf' source PDFs. Remove it"
+        }
+      },
+      "CustomFileJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "custom_file"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "file": "isn't used by 'custom_file' inputs. Remove it",
+          "cache_id": "isn't used by 'custom_file' inputs. Remove it",
+          "url": "isn't used by 'custom_file' inputs. Remove it",
+          "data": "isn't used by 'custom_file' inputs. Remove it"
         }
       },
       "CustomFileSourcePdf": {
@@ -7328,6 +9153,72 @@ export default {
         },
         "additionalProperties": false
       },
+      "JobFileJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "job"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          },
+          "file": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "cache_id": "isn't used by 'job' inputs. Remove it",
+          "url": "isn't used by 'job' inputs. Remove it",
+          "data": "isn't used by 'job' inputs. Remove it"
+        }
+      },
+      "SubmissionJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "submission"
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "file": "isn't used by 'submission' inputs. Remove it",
+          "cache_id": "isn't used by 'submission' inputs. Remove it",
+          "url": "isn't used by 'submission' inputs. Remove it",
+          "data": "isn't used by 'submission' inputs. Remove it"
+        }
+      },
       "SubmissionSourcePdf": {
         "type": "object",
         "required": [
@@ -7380,6 +9271,67 @@ export default {
         "additionalProperties": false,
         "x-not-allowed-properties": {
           "url": "isn't used by 'template' source PDFs. Remove it"
+        }
+      },
+      "UploadJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "cache_id"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "upload"
+          },
+          "cache_id": {
+            "type": "string",
+            "maxLength": 255,
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "id": "isn't used by 'upload' inputs. Remove it",
+          "file": "isn't used by 'upload' inputs. Remove it",
+          "url": "isn't used by 'upload' inputs. Remove it",
+          "data": "isn't used by 'upload' inputs. Remove it"
+        }
+      },
+      "UrlJobSource": {
+        "type": "object",
+        "required": [
+          "type",
+          "url"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "url"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          },
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "additionalProperties": false,
+        "x-not-allowed-properties": {
+          "id": "isn't used by 'url' inputs. Remove it",
+          "file": "isn't used by 'url' inputs. Remove it",
+          "cache_id": "isn't used by 'url' inputs. Remove it",
+          "data": "isn't used by 'url' inputs. Remove it"
         }
       },
       "UrlSourcePdf": {

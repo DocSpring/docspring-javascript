@@ -144,6 +144,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property page_list (base name: "page_list")', function() {
+      // uncomment below and update the code to test the property page_list
+      //var instance = new DocSpring.Template();
+      //expect(instance).to.be();
+    });
+
     it('should have the property version (base name: "version")', function() {
       // uncomment below and update the code to test the property version
       //var instance = new DocSpring.Template();
@@ -434,6 +440,18 @@
 
     it('should have the property html_escape_data (base name: "html_escape_data")', function() {
       // uncomment below and update the code to test the property html_escape_data
+      //var instance = new DocSpring.Template();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property markdown (base name: "markdown")', function() {
+      // uncomment below and update the code to test the property markdown
+      //var instance = new DocSpring.Template();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property html_engine (base name: "html_engine")', function() {
+      // uncomment below and update the code to test the property html_engine
       //var instance = new DocSpring.Template();
       //expect(instance).to.be();
     });

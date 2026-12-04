@@ -17,7 +17,7 @@ import SupportMessageAuthor from './SupportMessageAuthor';
 /**
  * The SupportMessage model module.
  * @module model/SupportMessage
- * @version 4.7.0
+ * @version 4.8.0
  */
 class SupportMessage {
     /**

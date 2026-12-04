@@ -78,6 +78,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property ai_daily_pool (base name: "ai_daily_pool")', function() {
+      // uncomment below and update the code to test the property ai_daily_pool
+      //var instance = new DocSpring.TemplatePageProcessingStatus();
+      //expect(instance).to.be();
+    });
+
     it('should have the property detected_boxes (base name: "detected_boxes")', function() {
       // uncomment below and update the code to test the property detected_boxes
       //var instance = new DocSpring.TemplatePageProcessingStatus();

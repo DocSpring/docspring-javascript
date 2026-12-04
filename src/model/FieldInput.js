@@ -32,7 +32,7 @@ import Typeface from './Typeface';
 /**
  * The FieldInput model module.
  * @module model/FieldInput
- * @version 4.7.0
+ * @version 4.8.0
  */
 class FieldInput {
     /**
@@ -493,7 +493,7 @@ class FieldInput {
 FieldInput.prototype['name'] = undefined;
 
 /**
- * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new `y` keeps its place on the page.
+ * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new `y` keeps its place on the page. Pages are counted as generated PDFs have them: with a `page_list` on the template, page 1 is the page `page_list.pages[0]` names, and the fields on deleted pages aren't listed.
  * @member {Number} page
  */
 FieldInput.prototype['page'] = undefined;

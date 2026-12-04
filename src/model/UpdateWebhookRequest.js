@@ -18,7 +18,7 @@ import WebhookMode from './WebhookMode';
 /**
  * The UpdateWebhookRequest model module.
  * @module model/UpdateWebhookRequest
- * @version 4.7.0
+ * @version 4.8.0
  */
 class UpdateWebhookRequest {
     /**

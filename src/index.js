@@ -15,21 +15,25 @@
 import ApiClient from './ApiClient';
 import { ValidationError } from './RequestValidator';
 import { verifyWebhookSignature } from './WebhookSignature';
+import AddPageNumbersRequest from './model/AddPageNumbersRequest';
 import AddTemplateFieldsRequest from './model/AddTemplateFieldsRequest';
 import AiFieldNamingLanguage from './model/AiFieldNamingLanguage';
 import AskSupportHelpRequest from './model/AskSupportHelpRequest';
 import AuthenticationCheck from './model/AuthenticationCheck';
 import BarcodeSymbology from './model/BarcodeSymbology';
+import Base64JobSource from './model/Base64JobSource';
 import CheckCharacter from './model/CheckCharacter';
 import CombinedFieldType from './model/CombinedFieldType';
 import CombinedPdf from './model/CombinedPdf';
 import CombinedPdfFiles from './model/CombinedPdfFiles';
+import CombinedPdfJobSource from './model/CombinedPdfJobSource';
 import CombinedPdfList from './model/CombinedPdfList';
 import CombinedPdfSource from './model/CombinedPdfSource';
 import CombinedPdfSourceInput from './model/CombinedPdfSourceInput';
 import CombinedPdfSourcePdf from './model/CombinedPdfSourcePdf';
 import CombinedPdfSourceType from './model/CombinedPdfSourceType';
 import CombinedPdfState from './model/CombinedPdfState';
+import CompressPdfRequest from './model/CompressPdfRequest';
 import CopyTemplateRequest from './model/CopyTemplateRequest';
 import CreateAccountEmailActionRequest from './model/CreateAccountEmailActionRequest';
 import CreateCombinedPdfRequest from './model/CreateCombinedPdfRequest';
@@ -45,8 +49,10 @@ import CreateTemplatePreviewRequest from './model/CreateTemplatePreviewRequest';
 import CreateTemplateRequest from './model/CreateTemplateRequest';
 import CreateWebhookRequest from './model/CreateWebhookRequest';
 import CustomFile from './model/CustomFile';
+import CustomFileJobSource from './model/CustomFileJobSource';
 import CustomFileList from './model/CustomFileList';
 import CustomFileSourcePdf from './model/CustomFileSourcePdf';
+import DecryptPdfRequest from './model/DecryptPdfRequest';
 import DnsRecordType from './model/DnsRecordType';
 import EmailAction from './model/EmailAction';
 import EmailActionConditions from './model/EmailActionConditions';
@@ -64,11 +70,13 @@ import EmailDomainDnsRecordPurpose from './model/EmailDomainDnsRecordPurpose';
 import EmailDomainList from './model/EmailDomainList';
 import EmailDomainRecordState from './model/EmailDomainRecordState';
 import EmailDomainState from './model/EmailDomainState';
+import EncryptPdfRequest from './model/EncryptPdfRequest';
 import ErrorCode from './model/ErrorCode';
 import ErrorDetail from './model/ErrorDetail';
 import ErrorInfo from './model/ErrorInfo';
 import ErrorResponse from './model/ErrorResponse';
 import ExpirationInterval from './model/ExpirationInterval';
+import ExtractPagesRequest from './model/ExtractPagesRequest';
 import Field from './model/Field';
 import FieldComparisonCondition from './model/FieldComparisonCondition';
 import FieldComparisonOperator from './model/FieldComparisonOperator';
@@ -91,16 +99,35 @@ import FieldSetupLogic from './model/FieldSetupLogic';
 import FieldSetupNaming from './model/FieldSetupNaming';
 import FieldSetupSource from './model/FieldSetupSource';
 import FieldType from './model/FieldType';
+import FlattenPdfRequest from './model/FlattenPdfRequest';
 import Folder from './model/Folder';
 import FolderList from './model/FolderList';
 import GenerateFilesFormat from './model/GenerateFilesFormat';
 import GenerateSubmissionFilesRequest from './model/GenerateSubmissionFilesRequest';
 import GeneratedFile from './model/GeneratedFile';
 import GeneratedFileState from './model/GeneratedFileState';
+import HTMLToPdfRequest from './model/HTMLToPdfRequest';
 import HtmlEngineOptions from './model/HtmlEngineOptions';
 import HtmlEngineOptionsInput from './model/HtmlEngineOptionsInput';
+import ImageFormat from './model/ImageFormat';
 import ImageGravity from './model/ImageGravity';
 import ImageScaleType from './model/ImageScaleType';
+import ImagesToPdfRequest from './model/ImagesToPdfRequest';
+import Job from './model/Job';
+import JobFile from './model/JobFile';
+import JobFileJobSource from './model/JobFileJobSource';
+import JobHtmlEngine from './model/JobHtmlEngine';
+import JobList from './model/JobList';
+import JobOperation from './model/JobOperation';
+import JobOperationFilter from './model/JobOperationFilter';
+import JobOptions from './model/JobOptions';
+import JobPageMargin from './model/JobPageMargin';
+import JobPageSize from './model/JobPageSize';
+import JobSource from './model/JobSource';
+import JobSourceInput from './model/JobSourceInput';
+import JobSourceType from './model/JobSourceType';
+import JobState from './model/JobState';
+import MarkdownToPdfRequest from './model/MarkdownToPdfRequest';
 import ModelCodeLanguage from './model/ModelCodeLanguage';
 import MoveFolderRequest from './model/MoveFolderRequest';
 import MoveTemplateRequest from './model/MoveTemplateRequest';
@@ -108,9 +135,15 @@ import NumberConditionType from './model/NumberConditionType';
 import NumberPart from './model/NumberPart';
 import OpenSupportTicketRequest from './model/OpenSupportTicketRequest';
 import OutputFormat from './model/OutputFormat';
+import PDFToImagesRequest from './model/PDFToImagesRequest';
+import PDFToTextRequest from './model/PDFToTextRequest';
 import PageFormat from './model/PageFormat';
 import PageImage from './model/PageImage';
 import PageImages from './model/PageImages';
+import PageNumberPosition from './model/PageNumberPosition';
+import PageSize from './model/PageSize';
+import PdfPermissions from './model/PdfPermissions';
+import PdfPermissionsInput from './model/PdfPermissionsInput';
 import PredefinedField from './model/PredefinedField';
 import PredefinedFieldInput from './model/PredefinedFieldInput';
 import PublishTemplateVersionRequest from './model/PublishTemplateVersionRequest';
@@ -119,6 +152,7 @@ import RenameFolderRequest from './model/RenameFolderRequest';
 import ReorderTemplateFieldsRequest from './model/ReorderTemplateFieldsRequest';
 import ReplyToSupportTicketRequest from './model/ReplyToSupportTicketRequest';
 import RestoreTemplateVersionRequest from './model/RestoreTemplateVersionRequest';
+import RotatePagesRequest from './model/RotatePagesRequest';
 import SendAccountEmailActionTestEmailRequest from './model/SendAccountEmailActionTestEmailRequest';
 import SendSupportFeedbackRequest from './model/SendSupportFeedbackRequest';
 import ShapeType from './model/ShapeType';
@@ -136,6 +170,7 @@ import SignatureRequestState from './model/SignatureRequestState';
 import SignatureRequestToken from './model/SignatureRequestToken';
 import SignatureRequestTokenType from './model/SignatureRequestTokenType';
 import SigningOrder from './model/SigningOrder';
+import SplitPdfRequest from './model/SplitPdfRequest';
 import StringConditionType from './model/StringConditionType';
 import Submission from './model/Submission';
 import SubmissionAction from './model/SubmissionAction';
@@ -145,6 +180,7 @@ import SubmissionBatch from './model/SubmissionBatch';
 import SubmissionBatchState from './model/SubmissionBatchState';
 import SubmissionFiles from './model/SubmissionFiles';
 import SubmissionInput from './model/SubmissionInput';
+import SubmissionJobSource from './model/SubmissionJobSource';
 import SubmissionList from './model/SubmissionList';
 import SubmissionSource from './model/SubmissionSource';
 import SubmissionSourcePdf from './model/SubmissionSourcePdf';
@@ -176,6 +212,8 @@ import SupportTicketWatch from './model/SupportTicketWatch';
 import Template from './model/Template';
 import TemplateActor from './model/TemplateActor';
 import TemplateActorType from './model/TemplateActorType';
+import TemplateBlankPage from './model/TemplateBlankPage';
+import TemplateBlankPageInput from './model/TemplateBlankPageInput';
 import TemplateDefaults from './model/TemplateDefaults';
 import TemplateDefaultsInput from './model/TemplateDefaultsInput';
 import TemplateDiff from './model/TemplateDiff';
@@ -198,12 +236,15 @@ import TemplateFields from './model/TemplateFields';
 import TemplateFormMode from './model/TemplateFormMode';
 import TemplateFormSection from './model/TemplateFormSection';
 import TemplateFormSectionInput from './model/TemplateFormSectionInput';
+import TemplateHTMLEngine from './model/TemplateHTMLEngine';
 import TemplateModelCode from './model/TemplateModelCode';
 import TemplatePageAiError from './model/TemplatePageAiError';
 import TemplatePageAiNamingStatus from './model/TemplatePageAiNamingStatus';
 import TemplatePageFieldsStatus from './model/TemplatePageFieldsStatus';
 import TemplatePageImageStatus from './model/TemplatePageImageStatus';
 import TemplatePageImages from './model/TemplatePageImages';
+import TemplatePageList from './model/TemplatePageList';
+import TemplatePageListInput from './model/TemplatePageListInput';
 import TemplatePageProcessingStatus from './model/TemplatePageProcessingStatus';
 import TemplatePreview from './model/TemplatePreview';
 import TemplatePreviewState from './model/TemplatePreviewState';
@@ -227,10 +268,14 @@ import UpdateTemplateDocumentRequest from './model/UpdateTemplateDocumentRequest
 import UpdateTemplateFieldsRequest from './model/UpdateTemplateFieldsRequest';
 import UpdateTemplateRequest from './model/UpdateTemplateRequest';
 import UpdateWebhookRequest from './model/UpdateWebhookRequest';
+import UploadJobSource from './model/UploadJobSource';
 import UploadMethod from './model/UploadMethod';
 import UploadPresign from './model/UploadPresign';
+import UrlJobSource from './model/UrlJobSource';
 import UrlSourcePdf from './model/UrlSourcePdf';
 import ValidateSubmissionRequest from './model/ValidateSubmissionRequest';
+import WatermarkLayer from './model/WatermarkLayer';
+import WatermarkPdfRequest from './model/WatermarkPdfRequest';
 import Webhook from './model/Webhook';
 import WebhookEventType from './model/WebhookEventType';
 import WebhookList from './model/WebhookList';
@@ -267,7 +312,7 @@ import Client from './api/Client';
 * </pre>
 * </p>
 * @module index
-* @version 4.7.0
+* @version 4.8.0
 */
 export {
     /**
@@ -275,6 +320,12 @@ export {
      * @property {module:ApiClient}
      */
     ApiClient,
+
+    /**
+     * The AddPageNumbersRequest model constructor.
+     * @property {module:model/AddPageNumbersRequest}
+     */
+    AddPageNumbersRequest,
 
     /**
      * The AddTemplateFieldsRequest model constructor.
@@ -307,6 +358,12 @@ export {
     BarcodeSymbology,
 
     /**
+     * The Base64JobSource model constructor.
+     * @property {module:model/Base64JobSource}
+     */
+    Base64JobSource,
+
+    /**
      * The CheckCharacter model constructor.
      * @property {module:model/CheckCharacter}
      */
@@ -329,6 +386,12 @@ export {
      * @property {module:model/CombinedPdfFiles}
      */
     CombinedPdfFiles,
+
+    /**
+     * The CombinedPdfJobSource model constructor.
+     * @property {module:model/CombinedPdfJobSource}
+     */
+    CombinedPdfJobSource,
 
     /**
      * The CombinedPdfList model constructor.
@@ -365,6 +428,12 @@ export {
      * @property {module:model/CombinedPdfState}
      */
     CombinedPdfState,
+
+    /**
+     * The CompressPdfRequest model constructor.
+     * @property {module:model/CompressPdfRequest}
+     */
+    CompressPdfRequest,
 
     /**
      * The CopyTemplateRequest model constructor.
@@ -457,6 +526,12 @@ export {
     CustomFile,
 
     /**
+     * The CustomFileJobSource model constructor.
+     * @property {module:model/CustomFileJobSource}
+     */
+    CustomFileJobSource,
+
+    /**
      * The CustomFileList model constructor.
      * @property {module:model/CustomFileList}
      */
@@ -467,6 +542,12 @@ export {
      * @property {module:model/CustomFileSourcePdf}
      */
     CustomFileSourcePdf,
+
+    /**
+     * The DecryptPdfRequest model constructor.
+     * @property {module:model/DecryptPdfRequest}
+     */
+    DecryptPdfRequest,
 
     /**
      * The DnsRecordType model constructor.
@@ -571,6 +652,12 @@ export {
     EmailDomainState,
 
     /**
+     * The EncryptPdfRequest model constructor.
+     * @property {module:model/EncryptPdfRequest}
+     */
+    EncryptPdfRequest,
+
+    /**
      * The ErrorCode model constructor.
      * @property {module:model/ErrorCode}
      */
@@ -599,6 +686,12 @@ export {
      * @property {module:model/ExpirationInterval}
      */
     ExpirationInterval,
+
+    /**
+     * The ExtractPagesRequest model constructor.
+     * @property {module:model/ExtractPagesRequest}
+     */
+    ExtractPagesRequest,
 
     /**
      * The Field model constructor.
@@ -733,6 +826,12 @@ export {
     FieldType,
 
     /**
+     * The FlattenPdfRequest model constructor.
+     * @property {module:model/FlattenPdfRequest}
+     */
+    FlattenPdfRequest,
+
+    /**
      * The Folder model constructor.
      * @property {module:model/Folder}
      */
@@ -769,6 +868,12 @@ export {
     GeneratedFileState,
 
     /**
+     * The HTMLToPdfRequest model constructor.
+     * @property {module:model/HTMLToPdfRequest}
+     */
+    HTMLToPdfRequest,
+
+    /**
      * The HtmlEngineOptions model constructor.
      * @property {module:model/HtmlEngineOptions}
      */
@@ -781,6 +886,12 @@ export {
     HtmlEngineOptionsInput,
 
     /**
+     * The ImageFormat model constructor.
+     * @property {module:model/ImageFormat}
+     */
+    ImageFormat,
+
+    /**
      * The ImageGravity model constructor.
      * @property {module:model/ImageGravity}
      */
@@ -791,6 +902,102 @@ export {
      * @property {module:model/ImageScaleType}
      */
     ImageScaleType,
+
+    /**
+     * The ImagesToPdfRequest model constructor.
+     * @property {module:model/ImagesToPdfRequest}
+     */
+    ImagesToPdfRequest,
+
+    /**
+     * The Job model constructor.
+     * @property {module:model/Job}
+     */
+    Job,
+
+    /**
+     * The JobFile model constructor.
+     * @property {module:model/JobFile}
+     */
+    JobFile,
+
+    /**
+     * The JobFileJobSource model constructor.
+     * @property {module:model/JobFileJobSource}
+     */
+    JobFileJobSource,
+
+    /**
+     * The JobHtmlEngine model constructor.
+     * @property {module:model/JobHtmlEngine}
+     */
+    JobHtmlEngine,
+
+    /**
+     * The JobList model constructor.
+     * @property {module:model/JobList}
+     */
+    JobList,
+
+    /**
+     * The JobOperation model constructor.
+     * @property {module:model/JobOperation}
+     */
+    JobOperation,
+
+    /**
+     * The JobOperationFilter model constructor.
+     * @property {module:model/JobOperationFilter}
+     */
+    JobOperationFilter,
+
+    /**
+     * The JobOptions model constructor.
+     * @property {module:model/JobOptions}
+     */
+    JobOptions,
+
+    /**
+     * The JobPageMargin model constructor.
+     * @property {module:model/JobPageMargin}
+     */
+    JobPageMargin,
+
+    /**
+     * The JobPageSize model constructor.
+     * @property {module:model/JobPageSize}
+     */
+    JobPageSize,
+
+    /**
+     * The JobSource model constructor.
+     * @property {module:model/JobSource}
+     */
+    JobSource,
+
+    /**
+     * The JobSourceInput model constructor.
+     * @property {module:model/JobSourceInput}
+     */
+    JobSourceInput,
+
+    /**
+     * The JobSourceType model constructor.
+     * @property {module:model/JobSourceType}
+     */
+    JobSourceType,
+
+    /**
+     * The JobState model constructor.
+     * @property {module:model/JobState}
+     */
+    JobState,
+
+    /**
+     * The MarkdownToPdfRequest model constructor.
+     * @property {module:model/MarkdownToPdfRequest}
+     */
+    MarkdownToPdfRequest,
 
     /**
      * The ModelCodeLanguage model constructor.
@@ -835,6 +1042,18 @@ export {
     OutputFormat,
 
     /**
+     * The PDFToImagesRequest model constructor.
+     * @property {module:model/PDFToImagesRequest}
+     */
+    PDFToImagesRequest,
+
+    /**
+     * The PDFToTextRequest model constructor.
+     * @property {module:model/PDFToTextRequest}
+     */
+    PDFToTextRequest,
+
+    /**
      * The PageFormat model constructor.
      * @property {module:model/PageFormat}
      */
@@ -851,6 +1070,30 @@ export {
      * @property {module:model/PageImages}
      */
     PageImages,
+
+    /**
+     * The PageNumberPosition model constructor.
+     * @property {module:model/PageNumberPosition}
+     */
+    PageNumberPosition,
+
+    /**
+     * The PageSize model constructor.
+     * @property {module:model/PageSize}
+     */
+    PageSize,
+
+    /**
+     * The PdfPermissions model constructor.
+     * @property {module:model/PdfPermissions}
+     */
+    PdfPermissions,
+
+    /**
+     * The PdfPermissionsInput model constructor.
+     * @property {module:model/PdfPermissionsInput}
+     */
+    PdfPermissionsInput,
 
     /**
      * The PredefinedField model constructor.
@@ -899,6 +1142,12 @@ export {
      * @property {module:model/RestoreTemplateVersionRequest}
      */
     RestoreTemplateVersionRequest,
+
+    /**
+     * The RotatePagesRequest model constructor.
+     * @property {module:model/RotatePagesRequest}
+     */
+    RotatePagesRequest,
 
     /**
      * The SendAccountEmailActionTestEmailRequest model constructor.
@@ -1003,6 +1252,12 @@ export {
     SigningOrder,
 
     /**
+     * The SplitPdfRequest model constructor.
+     * @property {module:model/SplitPdfRequest}
+     */
+    SplitPdfRequest,
+
+    /**
      * The StringConditionType model constructor.
      * @property {module:model/StringConditionType}
      */
@@ -1055,6 +1310,12 @@ export {
      * @property {module:model/SubmissionInput}
      */
     SubmissionInput,
+
+    /**
+     * The SubmissionJobSource model constructor.
+     * @property {module:model/SubmissionJobSource}
+     */
+    SubmissionJobSource,
 
     /**
      * The SubmissionList model constructor.
@@ -1243,6 +1504,18 @@ export {
     TemplateActorType,
 
     /**
+     * The TemplateBlankPage model constructor.
+     * @property {module:model/TemplateBlankPage}
+     */
+    TemplateBlankPage,
+
+    /**
+     * The TemplateBlankPageInput model constructor.
+     * @property {module:model/TemplateBlankPageInput}
+     */
+    TemplateBlankPageInput,
+
+    /**
      * The TemplateDefaults model constructor.
      * @property {module:model/TemplateDefaults}
      */
@@ -1375,6 +1648,12 @@ export {
     TemplateFormSectionInput,
 
     /**
+     * The TemplateHTMLEngine model constructor.
+     * @property {module:model/TemplateHTMLEngine}
+     */
+    TemplateHTMLEngine,
+
+    /**
      * The TemplateModelCode model constructor.
      * @property {module:model/TemplateModelCode}
      */
@@ -1409,6 +1688,18 @@ export {
      * @property {module:model/TemplatePageImages}
      */
     TemplatePageImages,
+
+    /**
+     * The TemplatePageList model constructor.
+     * @property {module:model/TemplatePageList}
+     */
+    TemplatePageList,
+
+    /**
+     * The TemplatePageListInput model constructor.
+     * @property {module:model/TemplatePageListInput}
+     */
+    TemplatePageListInput,
 
     /**
      * The TemplatePageProcessingStatus model constructor.
@@ -1549,6 +1840,12 @@ export {
     UpdateWebhookRequest,
 
     /**
+     * The UploadJobSource model constructor.
+     * @property {module:model/UploadJobSource}
+     */
+    UploadJobSource,
+
+    /**
      * The UploadMethod model constructor.
      * @property {module:model/UploadMethod}
      */
@@ -1561,6 +1858,12 @@ export {
     UploadPresign,
 
     /**
+     * The UrlJobSource model constructor.
+     * @property {module:model/UrlJobSource}
+     */
+    UrlJobSource,
+
+    /**
      * The UrlSourcePdf model constructor.
      * @property {module:model/UrlSourcePdf}
      */
@@ -1571,6 +1874,18 @@ export {
      * @property {module:model/ValidateSubmissionRequest}
      */
     ValidateSubmissionRequest,
+
+    /**
+     * The WatermarkLayer model constructor.
+     * @property {module:model/WatermarkLayer}
+     */
+    WatermarkLayer,
+
+    /**
+     * The WatermarkPdfRequest model constructor.
+     * @property {module:model/WatermarkPdfRequest}
+     */
+    WatermarkPdfRequest,
 
     /**
      * The Webhook model constructor.

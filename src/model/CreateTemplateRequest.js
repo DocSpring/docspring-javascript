@@ -24,13 +24,14 @@ import SignatureRequestEmailAttachments from './SignatureRequestEmailAttachments
 import TemplateDefaultsInput from './TemplateDefaultsInput';
 import TemplateFieldDependencyInput from './TemplateFieldDependencyInput';
 import TemplateFormMode from './TemplateFormMode';
+import TemplateHTMLEngine from './TemplateHTMLEngine';
 import TemplateSignerRoleInput from './TemplateSignerRoleInput';
 import TemplateType from './TemplateType';
 
 /**
  * The CreateTemplateRequest model module.
  * @module model/CreateTemplateRequest
- * @version 4.7.0
+ * @version 4.8.0
  */
 class CreateTemplateRequest {
     /**
@@ -216,6 +217,12 @@ class CreateTemplateRequest {
             }
             if (data.hasOwnProperty('html_escape_data')) {
                 obj['html_escape_data'] = ApiClient.convertToType(data['html_escape_data'], 'Boolean');
+            }
+            if (data.hasOwnProperty('markdown')) {
+                obj['markdown'] = ApiClient.convertToType(data['markdown'], 'Boolean');
+            }
+            if (data.hasOwnProperty('html_engine')) {
+                obj['html_engine'] = ApiClient.convertToType(data['html_engine'], TemplateHTMLEngine);
             }
             if (data.hasOwnProperty('layout')) {
                 obj['layout'] = ApiClient.convertToType(data['layout'], {'String': Object});
@@ -709,10 +716,22 @@ CreateTemplateRequest.prototype['footer_html'] = undefined;
 CreateTemplateRequest.prototype['html_engine_options'] = undefined;
 
 /**
- * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+ * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
  * @member {Boolean} html_escape_data
  */
 CreateTemplateRequest.prototype['html_escape_data'] = undefined;
+
+/**
+ * Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+ * @member {Boolean} markdown
+ */
+CreateTemplateRequest.prototype['markdown'] = undefined;
+
+/**
+ * What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+ * @member {module:model/TemplateHTMLEngine} html_engine
+ */
+CreateTemplateRequest.prototype['html_engine'] = undefined;
 
 /**
  * A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.

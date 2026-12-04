@@ -90,6 +90,20 @@ export default class WebhookEventType {
 
     
         /**
+         * value: "job.processed"
+         * @const
+         */
+        static "job.processed" = "job.processed";
+
+    
+        /**
+         * value: "job.failed"
+         * @const
+         */
+        static "job.failed" = "job.failed";
+
+    
+        /**
          * value: "submission_batch.processed"
          * @const
          */
@@ -136,6 +150,13 @@ export default class WebhookEventType {
          * @const
          */
         static "combined_pdf.expired" = "combined_pdf.expired";
+
+    
+        /**
+         * value: "job.expired"
+         * @const
+         */
+        static "job.expired" = "job.expired";
 
     
         /**

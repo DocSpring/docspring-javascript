@@ -20,7 +20,7 @@ import TemplatePageImageStatus from './TemplatePageImageStatus';
 /**
  * The TemplatePageProcessingStatus model module.
  * @module model/TemplatePageProcessingStatus
- * @version 4.7.0
+ * @version 4.8.0
  */
 class TemplatePageProcessingStatus {
     /**
@@ -31,11 +31,12 @@ class TemplatePageProcessingStatus {
      * @param fields {module:model/TemplatePageFieldsStatus} Setting up the page's fields: `pending` while they're imported or detected, `naming` while AI names them, then `processed` or `failed`. `disabled` when DocSpring doesn't set up the page's fields.
      * @param ai_naming {module:model/TemplatePageAiNamingStatus} `failed` or `skipped` when AI didn't name the page's fields as asked (`ai_error` says why), and the fields kept plain names. Null otherwise.
      * @param ai_error {module:model/TemplatePageAiError} Why AI naming failed or was skipped: `unavailable` (the AI service was unavailable: set up the fields again later), `error`, `credits` (the account had no free AI pages or credits left) or `skipped` (someone skipped AI setup in the template editor). Null when `ai_naming` is.
+     * @param ai_daily_pool {Boolean} True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
      * @param detected_boxes {Array.<Array.<Number>>} While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise.
      */
-    constructor(image, fields, ai_naming, ai_error, detected_boxes) { 
+    constructor(image, fields, ai_naming, ai_error, ai_daily_pool, detected_boxes) { 
         
-        TemplatePageProcessingStatus.initialize(this, image, fields, ai_naming, ai_error, detected_boxes);
+        TemplatePageProcessingStatus.initialize(this, image, fields, ai_naming, ai_error, ai_daily_pool, detected_boxes);
     }
 
     /**
@@ -43,11 +44,12 @@ class TemplatePageProcessingStatus {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, image, fields, ai_naming, ai_error, detected_boxes) { 
+    static initialize(obj, image, fields, ai_naming, ai_error, ai_daily_pool, detected_boxes) { 
         obj['image'] = image;
         obj['fields'] = fields;
         obj['ai_naming'] = ai_naming;
         obj['ai_error'] = ai_error;
+        obj['ai_daily_pool'] = ai_daily_pool;
         obj['detected_boxes'] = detected_boxes;
     }
 
@@ -73,6 +75,9 @@ class TemplatePageProcessingStatus {
             }
             if (data.hasOwnProperty('ai_error')) {
                 obj['ai_error'] = ApiClient.convertToType(data['ai_error'], TemplatePageAiError);
+            }
+            if (data.hasOwnProperty('ai_daily_pool')) {
+                obj['ai_daily_pool'] = ApiClient.convertToType(data['ai_daily_pool'], 'Boolean');
             }
             if (data.hasOwnProperty('detected_boxes')) {
                 obj['detected_boxes'] = ApiClient.convertToType(data['detected_boxes'], [['Number']]);
@@ -104,7 +109,7 @@ class TemplatePageProcessingStatus {
 
 }
 
-TemplatePageProcessingStatus.RequiredProperties = ["image", "fields", "ai_naming", "ai_error", "detected_boxes"];
+TemplatePageProcessingStatus.RequiredProperties = ["image", "fields", "ai_naming", "ai_error", "ai_daily_pool", "detected_boxes"];
 
 /**
  * The page's image, which the template editor shows. `pending` until it's rendered.
@@ -129,6 +134,12 @@ TemplatePageProcessingStatus.prototype['ai_naming'] = undefined;
  * @member {module:model/TemplatePageAiError} ai_error
  */
 TemplatePageProcessingStatus.prototype['ai_error'] = undefined;
+
+/**
+ * True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+ * @member {Boolean} ai_daily_pool
+ */
+TemplatePageProcessingStatus.prototype['ai_daily_pool'] = undefined;
 
 /**
  * While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise.
