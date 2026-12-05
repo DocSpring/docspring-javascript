@@ -32,7 +32,7 @@ import Typeface from './Typeface';
 /**
  * The FieldInput model module.
  * @module model/FieldInput
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FieldInput {
     /**
@@ -721,7 +721,7 @@ FieldInput.prototype['opacity'] = undefined;
 FieldInput.prototype['date_time_format'] = undefined;
 
 /**
- * Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Lovtony Script`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
+ * Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Mrs Saint Delafield`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
  * @member {module:model/Typeface} typeface
  */
 FieldInput.prototype['typeface'] = undefined;

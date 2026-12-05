@@ -18,7 +18,7 @@ import PageSize from './PageSize';
 /**
  * The ImagesToPdfRequest model module.
  * @module model/ImagesToPdfRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class ImagesToPdfRequest {
     /**

@@ -25,7 +25,7 @@ import TemplateType from './TemplateType';
 /**
  * The Submission model module.
  * @module model/Submission
- * @version 4.8.0
+ * @version 4.9.0
  */
 class Submission {
     /**

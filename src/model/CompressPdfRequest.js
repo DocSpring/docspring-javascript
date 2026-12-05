@@ -17,7 +17,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The CompressPdfRequest model module.
  * @module model/CompressPdfRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CompressPdfRequest {
     /**

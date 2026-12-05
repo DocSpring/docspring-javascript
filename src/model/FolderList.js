@@ -17,7 +17,7 @@ import Folder from './Folder';
 /**
  * The FolderList model module.
  * @module model/FolderList
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FolderList {
     /**

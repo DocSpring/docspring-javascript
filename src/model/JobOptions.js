@@ -17,7 +17,7 @@ import PdfPermissions from './PdfPermissions';
 /**
  * The JobOptions model module.
  * @module model/JobOptions
- * @version 4.8.0
+ * @version 4.9.0
  */
 class JobOptions {
     /**

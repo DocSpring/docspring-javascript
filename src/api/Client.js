@@ -117,7 +117,7 @@ import WebhookMode from '../model/WebhookMode';
 /**
 * Client service.
 * @module api/Client
-* @version 4.8.0
+* @version 4.9.0
 */
 export default class Client {
 
@@ -133,9 +133,9 @@ export default class Client {
     if (options && options.constructor && options.constructor.name === 'ApiClient') {
         this.apiClient = options;
     } else {
-        // A client given credentials, a host or a region gets its own ApiClient, so two clients don't change each
-        // other's. Without them it uses the shared ApiClient.instance.
-        const ownApiClient = ['apiTokenId', 'apiTokenSecret', 'host', 'region'].some((key) => options[key] !== undefined);
+        // A client given credentials, a host, a region or a timeout gets its own ApiClient, so two clients don't change
+        // each other's. Without them it uses the shared ApiClient.instance.
+        const ownApiClient = ['apiTokenId', 'apiTokenSecret', 'host', 'region', 'timeout'].some((key) => options[key] !== undefined);
         const apiClient = options.apiClient || (ownApiClient ? new ApiClient() : ApiClient.instance);
         const env = (typeof process !== 'undefined' && process.env) ? process.env : {};
 
@@ -168,6 +168,15 @@ export default class Client {
             // Any API version's path (such as /api/v1 from a 3.x setup) becomes /api/v2
             url = `${url.replace(/\/api\/v\d+$/i, '')}/api/v2`;
             apiClient.basePath = url;
+        }
+
+        // How long to wait for each call, in milliseconds. 0 (the default) waits for the API's answer
+        if (options.timeout !== undefined) {
+            // Timers can't wait longer than 2147483647 ms (about 24.8 days): a longer one fires at once
+            if (typeof options.timeout !== 'number' || !(options.timeout >= 0 && options.timeout <= 2147483647)) {
+                throw new Error(`timeout is a number of milliseconds (0 waits for the API's answer), not ${options.timeout}`);
+            }
+            apiClient.timeout = options.timeout;
         }
 
         this.apiClient = apiClient;

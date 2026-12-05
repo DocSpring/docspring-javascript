@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The JobFile model module.
  * @module model/JobFile
- * @version 4.8.0
+ * @version 4.9.0
  */
 class JobFile {
     /**

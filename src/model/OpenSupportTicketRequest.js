@@ -21,7 +21,7 @@ import SupportReportSource from './SupportReportSource';
 /**
  * The OpenSupportTicketRequest model module.
  * @module model/OpenSupportTicketRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class OpenSupportTicketRequest {
     /**

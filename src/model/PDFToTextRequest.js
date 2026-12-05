@@ -17,7 +17,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The PDFToTextRequest model module.
  * @module model/PDFToTextRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class PDFToTextRequest {
     /**

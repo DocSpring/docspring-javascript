@@ -20,7 +20,7 @@ import EmailActionSubmissionType from './EmailActionSubmissionType';
 /**
  * The CreateAccountEmailActionRequest model module.
  * @module model/CreateAccountEmailActionRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CreateAccountEmailActionRequest {
     /**

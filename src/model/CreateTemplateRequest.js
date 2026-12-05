@@ -31,7 +31,7 @@ import TemplateType from './TemplateType';
 /**
  * The CreateTemplateRequest model module.
  * @module model/CreateTemplateRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CreateTemplateRequest {
     /**

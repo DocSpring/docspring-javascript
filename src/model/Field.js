@@ -32,7 +32,7 @@ import Typeface from './Typeface';
 /**
  * The Field model module.
  * @module model/Field
- * @version 4.8.0
+ * @version 4.9.0
  */
 class Field {
     /**
@@ -81,7 +81,7 @@ class Field {
      * @param display_type {module:model/FieldDisplayType} How the value appears on the PDF: `text`, `check` (a check mark), `shape`, `qrcode`, `barcode`, or `image` (image, signature and initials fields). Check marks and shapes print only when the value meets the field's `condition`, and the field's `type` limits which display types it can use.
      * @param opacity {Number} The opacity of the field's content and background, from 0 (invisible) to 1. QR codes and barcodes always print at full opacity.
      * @param date_time_format {String} Date fields only: how the date prints, as a strftime format such as `%m/%d/%Y`, or a calculation such as `@years_since`, `@years_until` or `@diff_years` (also months, weeks, days, hours, minutes and seconds), counted to when the PDF is generated. Empty uses the template's date format, or its date-time format with `include_time`.
-     * @param typeface {module:model/Typeface} Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Lovtony Script`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
+     * @param typeface {module:model/Typeface} Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Mrs Saint Delafield`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
      * @param font_size {Number} Text display only: the font size in points. Empty uses the template's default font size.
      * @param character_spacing {Number} Text display only: extra space between characters, in points. Empty uses the template's default.
      * @param bold {Boolean} Text display only: prints the text in bold.
@@ -946,7 +946,7 @@ Field.prototype['opacity'] = undefined;
 Field.prototype['date_time_format'] = undefined;
 
 /**
- * Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Lovtony Script`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
+ * Text display only: the font, one of `Helvetica`, `Arial`, `Calibri`, `Open Sans`, `Roboto`, `Lato`, `Poppins`, `Public Sans`, `Questrial`, `Times New Roman`, `Dancing Script`, `Mrs Saint Delafield`, or the monospace `Courier`, `Inconsolata`, `Menlo`, `Roboto Mono` and `Ubuntu Mono`. Empty uses the template's default typeface.
  * @member {module:model/Typeface} typeface
  */
 Field.prototype['typeface'] = undefined;

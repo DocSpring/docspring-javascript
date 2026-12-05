@@ -17,7 +17,7 @@ import Webhook from './Webhook';
 /**
  * The WebhookList model module.
  * @module model/WebhookList
- * @version 4.8.0
+ * @version 4.9.0
  */
 class WebhookList {
     /**

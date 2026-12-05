@@ -132,10 +132,10 @@ export default class Typeface {
 
     
         /**
-         * value: "Lovtony Script"
+         * value: "Mrs Saint Delafield"
          * @const
          */
-        static "Lovtony Script" = "Lovtony Script";
+        static "Mrs Saint Delafield" = "Mrs Saint Delafield";
 
     
 

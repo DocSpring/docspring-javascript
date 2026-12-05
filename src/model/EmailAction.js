@@ -21,7 +21,7 @@ import EmailActionSubmissionType from './EmailActionSubmissionType';
 /**
  * The EmailAction model module.
  * @module model/EmailAction
- * @version 4.8.0
+ * @version 4.9.0
  */
 class EmailAction {
     /**

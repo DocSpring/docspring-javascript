@@ -14,6 +14,7 @@
 
 import ApiClient from './ApiClient';
 import { ValidationError } from './RequestValidator';
+import { ApiError } from './ApiError';
 import { verifyWebhookSignature } from './WebhookSignature';
 import AddPageNumbersRequest from './model/AddPageNumbersRequest';
 import AddTemplateFieldsRequest from './model/AddTemplateFieldsRequest';
@@ -312,7 +313,7 @@ import Client from './api/Client';
 * </pre>
 * </p>
 * @module index
-* @version 4.8.0
+* @version 4.9.0
 */
 export {
     /**
@@ -1916,6 +1917,12 @@ export {
      * @property {module:RequestValidator.ValidationError}
      */
     ValidationError,
+
+    /**
+     * A rejected call: an error response (`status`, `body`), or a request that didn't complete.
+     * @property {module:ApiError.ApiError}
+     */
+    ApiError,
 
     /**
      * Checks a webhook request's X-DocSpring-Signature header.

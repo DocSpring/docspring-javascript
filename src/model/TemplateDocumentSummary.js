@@ -17,7 +17,7 @@ import TemplateDocumentState from './TemplateDocumentState';
 /**
  * The TemplateDocumentSummary model module.
  * @module model/TemplateDocumentSummary
- * @version 4.8.0
+ * @version 4.9.0
  */
 class TemplateDocumentSummary {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SupportFeedback model module.
  * @module model/SupportFeedback
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SupportFeedback {
     /**

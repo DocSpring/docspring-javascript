@@ -17,7 +17,7 @@ import TemplateBlankPage from './TemplateBlankPage';
 /**
  * The TemplatePageList model module.
  * @module model/TemplatePageList
- * @version 4.8.0
+ * @version 4.9.0
  */
 class TemplatePageList {
     /**

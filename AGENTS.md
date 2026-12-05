@@ -55,7 +55,7 @@ keeps it.
 
 ## Errors
 
-- Each method returns a promise. For an error response it rejects with an object whose `status` is the HTTP status and `body` the parsed body.
+- Each method returns a promise. For an error response it rejects with an `ApiError` (exported by the package), whose `message` has the API's error code and message, `status` is the HTTP status and `body` the parsed body. A request that didn't complete rejects with an `ApiError` that has no `status`. Calls wait for the API's answer; to give up sooner, pass `timeout` (in milliseconds) to the `Client` constructor.
 - Every error response has one body: `{"error": {"code", "message", "details", "request_id"}}`. Branch on `code`, not
   on the message. Each detail has a `pointer` to the request body value it's about, or the query `parameter`.
 - 422 `invalid_data`: the data doesn't match the template. The submission is saved anyway, as `invalid_data`, and the

@@ -18,7 +18,7 @@ import WebhookMode from './WebhookMode';
 /**
  * The CreateWebhookRequest model module.
  * @module model/CreateWebhookRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CreateWebhookRequest {
     /**

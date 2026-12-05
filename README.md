@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside JavaScript code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.8.0. 
+Version 4.9.0. 
 
 ## Install and configure
 
@@ -197,7 +197,7 @@ JavaScript code for every method.
 
 ## Errors
 
-Each method returns a promise. For an error response it rejects with an object whose `status` is the HTTP status and `body` the parsed body.
+Each method returns a promise. For an error response it rejects with an `ApiError` (exported by the package), whose `message` has the API's error code and message, `status` is the HTTP status and `body` the parsed body. A request that didn't complete rejects with an `ApiError` that has no `status`. Calls wait for the API's answer; to give up sooner, pass `timeout` (in milliseconds) to the `Client` constructor.
 
 The client checks each request against the API's request schemas before sending it. A request the API would reject fails with a `ValidationError` (exported by the package), whose `details` are objects with `code`, `message` and a `pointer` into the body (or a `parameter`). Turn the check off with `client.apiClient.validateRequests = false`.
 The details are the ones the API's 422 response would have, so you get them without a round trip.
@@ -228,6 +228,8 @@ On top of the generated code, we add:
 - A client constructor that reads your credentials, region and host from the environment.
 - A nested object that's null in a response is `null` (stock OpenAPI Generator makes it `undefined`).
 - A rejected call's `response` is an object with the response's status, headers and body. Stock OpenAPI Generator attaches superagent's response, which holds the request's `Authorization` header, so logging the error printed the API token.
+- A rejected call is an `ApiError`, an `Error` with a message. Stock OpenAPI Generator rejects with a plain object that has no message.
+- Calls have no timeout unless you pass `timeout` to the `Client` constructor. Stock OpenAPI Generator gives up after 60 seconds, before the synchronous API's 504 with the submission's ID.
 - `verifyWebhookSignature(payload, signatureHeader, secret)` checks a webhook request's `X-DocSpring-Signature` header, with a `{ tolerance, now }` options object.
 
 Each release regenerates every file, so a change made only here would be lost in the next one. Issues and pull

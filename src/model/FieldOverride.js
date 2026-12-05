@@ -30,7 +30,7 @@ import Typeface from './Typeface';
 /**
  * The FieldOverride model module.
  * @module model/FieldOverride
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FieldOverride {
     /**

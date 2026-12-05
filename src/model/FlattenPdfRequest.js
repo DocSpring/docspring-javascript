@@ -17,7 +17,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The FlattenPdfRequest model module.
  * @module model/FlattenPdfRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FlattenPdfRequest {
     /**

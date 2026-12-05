@@ -18,7 +18,7 @@ import ErrorDetail from './ErrorDetail';
 /**
  * The ErrorInfo model module.
  * @module model/ErrorInfo
- * @version 4.8.0
+ * @version 4.9.0
  */
 class ErrorInfo {
     /**

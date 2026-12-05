@@ -18,7 +18,7 @@ import SupportTicket from './SupportTicket';
 /**
  * The SupportTicketReply model module.
  * @module model/SupportTicketReply
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SupportTicketReply {
     /**

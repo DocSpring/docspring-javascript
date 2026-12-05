@@ -1,3 +1,13 @@
+### 4.9.0 [December 4, 2026]
+
+- Fixed: calls wait for the API's answer. They gave up after 60 seconds, but the synchronous API waits up to 95
+  seconds for a PDF, then answers with a 504 that has the submission's ID, so a slow PDF looked like a failed call
+  though DocSpring had made it, and sending the call again made another. Pass `timeout` (in milliseconds) to the
+  `Client` constructor to give up sooner: `new DocSpring.Client({ timeout: 120000 })`. The constructor ignored it before.
+- Fixed: a rejected call is a `DocSpring.ApiError`, an `Error` whose `message` has the API's error code and message.
+  It was a plain object with no message, and with nothing but `error` when the request didn't complete. It keeps
+  `status`, `statusText`, `body`, `response` and `error`.
+
 ### 4.8.0 [December 4, 2026]
 
 - New: the PDF tools, which run on files you send, with no template. `split_pdf`, `extract_pages`,
@@ -343,6 +353,8 @@
   going on each page: its image, its fields and AI naming) and `field_logic_status` (the AI logic step that runs once
   every page's fields are done, and can still rename fields and add rules). Field setup is finished when
   `document.state` is `processed` and `field_logic_status` isn't `pending` or `processing`.
+- Templates: `alignment` can be `justify`, in a template's `defaults` and in `add_fields`: each line of a text
+  field's paragraphs stretches to the width of the field, except the last.
 
 ### 3.3.0 [October 18, 2026]
 

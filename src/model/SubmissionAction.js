@@ -18,7 +18,7 @@ import SubmissionActionType from './SubmissionActionType';
 /**
  * The SubmissionAction model module.
  * @module model/SubmissionAction
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SubmissionAction {
     /**

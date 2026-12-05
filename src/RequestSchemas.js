@@ -353,7 +353,7 @@ export default {
                       "Questrial",
                       "Times New Roman",
                       "Dancing Script",
-                      "Lovtony Script",
+                      "Mrs Saint Delafield",
                       null
                     ]
                   },
@@ -2260,7 +2260,7 @@ export default {
                     "Questrial",
                     "Times New Roman",
                     "Dancing Script",
-                    "Lovtony Script",
+                    "Mrs Saint Delafield",
                     null
                   ]
                 },
@@ -6363,7 +6363,7 @@ export default {
                     "Questrial",
                     "Times New Roman",
                     "Dancing Script",
-                    "Lovtony Script",
+                    "Mrs Saint Delafield",
                     null
                   ]
                 },
@@ -7210,7 +7210,7 @@ export default {
                       "Questrial",
                       "Times New Roman",
                       "Dancing Script",
-                      "Lovtony Script",
+                      "Mrs Saint Delafield",
                       null
                     ]
                   },
@@ -8770,7 +8770,7 @@ export default {
               "Questrial",
               "Times New Roman",
               "Dancing Script",
-              "Lovtony Script",
+              "Mrs Saint Delafield",
               null
             ]
           },

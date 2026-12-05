@@ -20,7 +20,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The HTMLToPdfRequest model module.
  * @module model/HTMLToPdfRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class HTMLToPdfRequest {
     /**

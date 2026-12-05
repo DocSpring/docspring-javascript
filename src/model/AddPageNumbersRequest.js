@@ -18,7 +18,7 @@ import PageNumberPosition from './PageNumberPosition';
 /**
  * The AddPageNumbersRequest model module.
  * @module model/AddPageNumbersRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class AddPageNumbersRequest {
     /**

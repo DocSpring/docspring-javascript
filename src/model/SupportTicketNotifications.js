@@ -17,7 +17,7 @@ import SupportTicketWatch from './SupportTicketWatch';
 /**
  * The SupportTicketNotifications model module.
  * @module model/SupportTicketNotifications
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SupportTicketNotifications {
     /**

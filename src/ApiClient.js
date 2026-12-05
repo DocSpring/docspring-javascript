@@ -14,6 +14,7 @@
 
 import superagent from "superagent";
 import { requestError } from './RequestValidator';
+import { ApiError } from './ApiError';
 
 // The parts of a superagent response a caller needs. Its own response holds the request and the Authorization
 // header, which logging the response would print.
@@ -29,7 +30,7 @@ function responseInfo(response) {
 
 /**
 * @module ApiClient
-* @version 4.8.0
+* @version 4.9.0
 */
 
 /**
@@ -75,15 +76,17 @@ this.validateRequests = true;
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'docspring-javascript-4.8.0'
+            'User-Agent': 'docspring-javascript-4.9.0'
         };
 
         /**
-         * The default HTTP timeout for all API calls.
+         * How long to wait for each API call, in milliseconds. 0, the default, waits for the API's answer: the
+         * synchronous API answers within its own time limit, with a 504 whose body has the submission's ID if the PDF
+         * isn't ready yet.
          * @type {Number}
-         * @default 60000
+         * @default 0
          */
-        this.timeout = 60000;
+        this.timeout = 0;
 
         /**
          * If set to false an additional timestamp parameter is added to all API GET calls to
@@ -510,17 +513,9 @@ this.validateRequests = true;
         return new Promise((resolve, reject) => {
             request.end((error, response) => {
                 if (error) {
-                    var err = {};
-                    if (response) {
-                        err.status = response.status;
-                        err.statusText = response.statusText;
-                        err.body = response.body;
-                        err.response = responseInfo(response);
-                    }
+                    var info = response ? responseInfo(response) : null;
                     delete error.response;
-                    err.error = error;
-
-                    reject(err);
+                    reject(new ApiError(error, info));
                 } else {
                     try {
                         var data = this.deserialize(response, returnType);

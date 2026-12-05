@@ -19,7 +19,7 @@ import TemplateFieldDependencyMatch from './TemplateFieldDependencyMatch';
 /**
  * The TemplateFieldDependency model module.
  * @module model/TemplateFieldDependency
- * @version 4.8.0
+ * @version 4.9.0
  */
 class TemplateFieldDependency {
     /**

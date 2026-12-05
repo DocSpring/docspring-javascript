@@ -17,7 +17,7 @@ import SignatureRequestTokenType from './SignatureRequestTokenType';
 /**
  * The CreateSignatureRequestTokenRequest model module.
  * @module model/CreateSignatureRequestTokenRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CreateSignatureRequestTokenRequest {
     /**

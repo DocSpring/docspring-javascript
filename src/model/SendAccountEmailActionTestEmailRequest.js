@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SendAccountEmailActionTestEmailRequest model module.
  * @module model/SendAccountEmailActionTestEmailRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SendAccountEmailActionTestEmailRequest {
     /**

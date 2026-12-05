@@ -18,7 +18,7 @@ import WatermarkLayer from './WatermarkLayer';
 /**
  * The WatermarkPdfRequest model module.
  * @module model/WatermarkPdfRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class WatermarkPdfRequest {
     /**

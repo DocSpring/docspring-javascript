@@ -17,7 +17,7 @@ import ErrorInfo from './ErrorInfo';
 /**
  * The ErrorResponse model module.
  * @module model/ErrorResponse
- * @version 4.8.0
+ * @version 4.9.0
  */
 class ErrorResponse {
     /**

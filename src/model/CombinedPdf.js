@@ -20,7 +20,7 @@ import SubmissionAction from './SubmissionAction';
 /**
  * The CombinedPdf model module.
  * @module model/CombinedPdf
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CombinedPdf {
     /**

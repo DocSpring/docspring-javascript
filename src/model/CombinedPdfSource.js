@@ -17,7 +17,7 @@ import CombinedPdfSourceType from './CombinedPdfSourceType';
 /**
  * The CombinedPdfSource model module.
  * @module model/CombinedPdfSource
- * @version 4.8.0
+ * @version 4.9.0
  */
 class CombinedPdfSource {
     /**

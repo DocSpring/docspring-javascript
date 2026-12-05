@@ -17,7 +17,7 @@ import FieldEqualsOperator from './FieldEqualsOperator';
 /**
  * The FieldEqualsCondition model module.
  * @module model/FieldEqualsCondition
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FieldEqualsCondition {
     /**

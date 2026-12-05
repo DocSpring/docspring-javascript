@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TemplateSourcePdf model module.
  * @module model/TemplateSourcePdf
- * @version 4.8.0
+ * @version 4.9.0
  */
 class TemplateSourcePdf {
     /**

@@ -24,7 +24,7 @@ import SupportTicketStatus from './SupportTicketStatus';
 /**
  * The SupportTicket model module.
  * @module model/SupportTicket
- * @version 4.8.0
+ * @version 4.9.0
  */
 class SupportTicket {
     /**

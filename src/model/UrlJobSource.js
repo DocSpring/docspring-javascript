@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The UrlJobSource model module.
  * @module model/UrlJobSource
- * @version 4.8.0
+ * @version 4.9.0
  */
 class UrlJobSource {
     /**

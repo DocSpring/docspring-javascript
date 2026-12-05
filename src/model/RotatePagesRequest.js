@@ -17,7 +17,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The RotatePagesRequest model module.
  * @module model/RotatePagesRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class RotatePagesRequest {
     /**

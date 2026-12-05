@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The RemoveTemplateFieldsRequest model module.
  * @module model/RemoveTemplateFieldsRequest
- * @version 4.8.0
+ * @version 4.9.0
  */
 class RemoveTemplateFieldsRequest {
     /**

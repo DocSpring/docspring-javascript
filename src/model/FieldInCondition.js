@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The FieldInCondition model module.
  * @module model/FieldInCondition
- * @version 4.8.0
+ * @version 4.9.0
  */
 class FieldInCondition {
     /**
