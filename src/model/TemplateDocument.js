@@ -20,7 +20,7 @@ import TemplatePageProcessingStatus from './TemplatePageProcessingStatus';
 /**
  * The TemplateDocument model module.
  * @module model/TemplateDocument
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateDocument {
     /**

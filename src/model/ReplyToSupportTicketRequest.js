@@ -17,7 +17,7 @@ import SupportTicketReplyOutcome from './SupportTicketReplyOutcome';
 /**
  * The ReplyToSupportTicketRequest model module.
  * @module model/ReplyToSupportTicketRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class ReplyToSupportTicketRequest {
     /**

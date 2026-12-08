@@ -18,7 +18,7 @@ import EmailDomainDnsRecordPurpose from './EmailDomainDnsRecordPurpose';
 /**
  * The EmailDomainDnsRecord model module.
  * @module model/EmailDomainDnsRecord
- * @version 4.9.0
+ * @version 4.10.0
  */
 class EmailDomainDnsRecord {
     /**

@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SupportTicketWatch model module.
  * @module model/SupportTicketWatch
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SupportTicketWatch {
     /**

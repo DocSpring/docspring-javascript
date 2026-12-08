@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The CombinedPdfJobSource model module.
  * @module model/CombinedPdfJobSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CombinedPdfJobSource {
     /**

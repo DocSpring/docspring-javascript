@@ -18,7 +18,7 @@ import SignatureRequestMessageType from './SignatureRequestMessageType';
 /**
  * The SignatureRequestEvent model module.
  * @module model/SignatureRequestEvent
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SignatureRequestEvent {
     /**

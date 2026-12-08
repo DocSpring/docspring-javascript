@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The JobPageMargin model module.
  * @module model/JobPageMargin
- * @version 4.9.0
+ * @version 4.10.0
  */
 class JobPageMargin {
     /**

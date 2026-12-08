@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TemplateBlankPageInput model module.
  * @module model/TemplateBlankPageInput
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateBlankPageInput {
     /**

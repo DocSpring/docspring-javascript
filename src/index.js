@@ -37,6 +37,7 @@ import CombinedPdfState from './model/CombinedPdfState';
 import CompressPdfRequest from './model/CompressPdfRequest';
 import CopyTemplateRequest from './model/CopyTemplateRequest';
 import CreateAccountEmailActionRequest from './model/CreateAccountEmailActionRequest';
+import CreateAccountSlackNotificationRequest from './model/CreateAccountSlackNotificationRequest';
 import CreateCombinedPdfRequest from './model/CreateCombinedPdfRequest';
 import CreateCustomFileFromUploadRequest from './model/CreateCustomFileFromUploadRequest';
 import CreateEmailActionRequest from './model/CreateEmailActionRequest';
@@ -44,6 +45,7 @@ import CreateEmailDomainRequest from './model/CreateEmailDomainRequest';
 import CreateFolderRequest from './model/CreateFolderRequest';
 import CreateSignatureRequestEventRequest from './model/CreateSignatureRequestEventRequest';
 import CreateSignatureRequestTokenRequest from './model/CreateSignatureRequestTokenRequest';
+import CreateSlackNotificationRequest from './model/CreateSlackNotificationRequest';
 import CreateSubmissionBatchRequest from './model/CreateSubmissionBatchRequest';
 import CreateSubmissionRequest from './model/CreateSubmissionRequest';
 import CreateTemplatePreviewRequest from './model/CreateTemplatePreviewRequest';
@@ -171,6 +173,13 @@ import SignatureRequestState from './model/SignatureRequestState';
 import SignatureRequestToken from './model/SignatureRequestToken';
 import SignatureRequestTokenType from './model/SignatureRequestTokenType';
 import SigningOrder from './model/SigningOrder';
+import SlackNotification from './model/SlackNotification';
+import SlackNotificationCustomization from './model/SlackNotificationCustomization';
+import SlackNotificationEvent from './model/SlackNotificationEvent';
+import SlackNotificationList from './model/SlackNotificationList';
+import SlackNotificationSetting from './model/SlackNotificationSetting';
+import SlackNotificationSubmissionType from './model/SlackNotificationSubmissionType';
+import SlackNotificationTestMessage from './model/SlackNotificationTestMessage';
 import SplitPdfRequest from './model/SplitPdfRequest';
 import StringConditionType from './model/StringConditionType';
 import Submission from './model/Submission';
@@ -262,9 +271,12 @@ import TextOverflow from './model/TextOverflow';
 import TextVerticalAlignment from './model/TextVerticalAlignment';
 import Typeface from './model/Typeface';
 import UpdateAccountEmailActionRequest from './model/UpdateAccountEmailActionRequest';
+import UpdateAccountSlackNotificationRequest from './model/UpdateAccountSlackNotificationRequest';
 import UpdateEmailActionCustomizationRequest from './model/UpdateEmailActionCustomizationRequest';
 import UpdateEmailActionRequest from './model/UpdateEmailActionRequest';
 import UpdateSignatureRequestRequest from './model/UpdateSignatureRequestRequest';
+import UpdateSlackNotificationCustomizationRequest from './model/UpdateSlackNotificationCustomizationRequest';
+import UpdateSlackNotificationRequest from './model/UpdateSlackNotificationRequest';
 import UpdateTemplateDocumentRequest from './model/UpdateTemplateDocumentRequest';
 import UpdateTemplateFieldsRequest from './model/UpdateTemplateFieldsRequest';
 import UpdateTemplateRequest from './model/UpdateTemplateRequest';
@@ -313,7 +325,7 @@ import Client from './api/Client';
 * </pre>
 * </p>
 * @module index
-* @version 4.9.0
+* @version 4.10.0
 */
 export {
     /**
@@ -449,6 +461,12 @@ export {
     CreateAccountEmailActionRequest,
 
     /**
+     * The CreateAccountSlackNotificationRequest model constructor.
+     * @property {module:model/CreateAccountSlackNotificationRequest}
+     */
+    CreateAccountSlackNotificationRequest,
+
+    /**
      * The CreateCombinedPdfRequest model constructor.
      * @property {module:model/CreateCombinedPdfRequest}
      */
@@ -489,6 +507,12 @@ export {
      * @property {module:model/CreateSignatureRequestTokenRequest}
      */
     CreateSignatureRequestTokenRequest,
+
+    /**
+     * The CreateSlackNotificationRequest model constructor.
+     * @property {module:model/CreateSlackNotificationRequest}
+     */
+    CreateSlackNotificationRequest,
 
     /**
      * The CreateSubmissionBatchRequest model constructor.
@@ -1253,6 +1277,48 @@ export {
     SigningOrder,
 
     /**
+     * The SlackNotification model constructor.
+     * @property {module:model/SlackNotification}
+     */
+    SlackNotification,
+
+    /**
+     * The SlackNotificationCustomization model constructor.
+     * @property {module:model/SlackNotificationCustomization}
+     */
+    SlackNotificationCustomization,
+
+    /**
+     * The SlackNotificationEvent model constructor.
+     * @property {module:model/SlackNotificationEvent}
+     */
+    SlackNotificationEvent,
+
+    /**
+     * The SlackNotificationList model constructor.
+     * @property {module:model/SlackNotificationList}
+     */
+    SlackNotificationList,
+
+    /**
+     * The SlackNotificationSetting model constructor.
+     * @property {module:model/SlackNotificationSetting}
+     */
+    SlackNotificationSetting,
+
+    /**
+     * The SlackNotificationSubmissionType model constructor.
+     * @property {module:model/SlackNotificationSubmissionType}
+     */
+    SlackNotificationSubmissionType,
+
+    /**
+     * The SlackNotificationTestMessage model constructor.
+     * @property {module:model/SlackNotificationTestMessage}
+     */
+    SlackNotificationTestMessage,
+
+    /**
      * The SplitPdfRequest model constructor.
      * @property {module:model/SplitPdfRequest}
      */
@@ -1799,6 +1865,12 @@ export {
     UpdateAccountEmailActionRequest,
 
     /**
+     * The UpdateAccountSlackNotificationRequest model constructor.
+     * @property {module:model/UpdateAccountSlackNotificationRequest}
+     */
+    UpdateAccountSlackNotificationRequest,
+
+    /**
      * The UpdateEmailActionCustomizationRequest model constructor.
      * @property {module:model/UpdateEmailActionCustomizationRequest}
      */
@@ -1815,6 +1887,18 @@ export {
      * @property {module:model/UpdateSignatureRequestRequest}
      */
     UpdateSignatureRequestRequest,
+
+    /**
+     * The UpdateSlackNotificationCustomizationRequest model constructor.
+     * @property {module:model/UpdateSlackNotificationCustomizationRequest}
+     */
+    UpdateSlackNotificationCustomizationRequest,
+
+    /**
+     * The UpdateSlackNotificationRequest model constructor.
+     * @property {module:model/UpdateSlackNotificationRequest}
+     */
+    UpdateSlackNotificationRequest,
 
     /**
      * The UpdateTemplateDocumentRequest model constructor.

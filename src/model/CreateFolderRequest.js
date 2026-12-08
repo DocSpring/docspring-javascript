@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The CreateFolderRequest model module.
  * @module model/CreateFolderRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CreateFolderRequest {
     /**

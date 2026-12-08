@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TemplateFieldMove model module.
  * @module model/TemplateFieldMove
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateFieldMove {
     /**

@@ -17,7 +17,7 @@ import Field from './Field';
 /**
  * The TemplateFieldChange model module.
  * @module model/TemplateFieldChange
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateFieldChange {
     /**

@@ -19,7 +19,7 @@ import TemplateFieldDependencyMatch from './TemplateFieldDependencyMatch';
 /**
  * The FieldDependencyInput model module.
  * @module model/FieldDependencyInput
- * @version 4.9.0
+ * @version 4.10.0
  */
 class FieldDependencyInput {
     /**

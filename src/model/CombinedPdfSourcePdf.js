@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The CombinedPdfSourcePdf model module.
  * @module model/CombinedPdfSourcePdf
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CombinedPdfSourcePdf {
     /**

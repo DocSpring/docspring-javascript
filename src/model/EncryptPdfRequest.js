@@ -18,7 +18,7 @@ import PdfPermissionsInput from './PdfPermissionsInput';
 /**
  * The EncryptPdfRequest model module.
  * @module model/EncryptPdfRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class EncryptPdfRequest {
     /**

@@ -31,7 +31,7 @@ import TemplateType from './TemplateType';
 /**
  * The CreateTemplateRequest model module.
  * @module model/CreateTemplateRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CreateTemplateRequest {
     /**
@@ -179,9 +179,6 @@ class CreateTemplateRequest {
             if (data.hasOwnProperty('form_sections_in_order')) {
                 obj['form_sections_in_order'] = ApiClient.convertToType(data['form_sections_in_order'], 'Boolean');
             }
-            if (data.hasOwnProperty('slack_webhook_url')) {
-                obj['slack_webhook_url'] = ApiClient.convertToType(data['slack_webhook_url'], 'String');
-            }
             if (data.hasOwnProperty('defaults')) {
                 obj['defaults'] = ApiClient.convertToType(data['defaults'], TemplateDefaultsInput);
             }
@@ -327,10 +324,6 @@ class CreateTemplateRequest {
         // ensure the json data is a string
         if (data['success_message'] && !(typeof data['success_message'] === 'string' || data['success_message'] instanceof String)) {
             throw new Error("Expected the field `success_message` to be a primitive type in the JSON string but got " + data['success_message']);
-        }
-        // ensure the json data is a string
-        if (data['slack_webhook_url'] && !(typeof data['slack_webhook_url'] === 'string' || data['slack_webhook_url'] instanceof String)) {
-            throw new Error("Expected the field `slack_webhook_url` to be a primitive type in the JSON string but got " + data['slack_webhook_url']);
         }
         // validate the optional field `defaults`
         if (data['defaults']) { // data not null
@@ -642,12 +635,6 @@ CreateTemplateRequest.prototype['show_fill_again_button'] = undefined;
  * @member {Boolean} form_sections_in_order
  */
 CreateTemplateRequest.prototype['form_sections_in_order'] = undefined;
-
-/**
- * A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set.
- * @member {String} slack_webhook_url
- */
-CreateTemplateRequest.prototype['slack_webhook_url'] = undefined;
 
 /**
  * The default style of the template's fields. Setting it replaces the whole object.

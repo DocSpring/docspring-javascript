@@ -17,7 +17,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The ExtractPagesRequest model module.
  * @module model/ExtractPagesRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class ExtractPagesRequest {
     /**

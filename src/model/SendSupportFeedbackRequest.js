@@ -21,7 +21,7 @@ import SupportReportSource from './SupportReportSource';
 /**
  * The SendSupportFeedbackRequest model module.
  * @module model/SendSupportFeedbackRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SendSupportFeedbackRequest {
     /**

@@ -21,7 +21,7 @@ import JobState from './JobState';
 /**
  * The Job model module.
  * @module model/Job
- * @version 4.9.0
+ * @version 4.10.0
  */
 class Job {
     /**

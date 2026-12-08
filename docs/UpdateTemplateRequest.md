@@ -42,7 +42,6 @@ Name | Type | Description | Notes
 **success_message** | **String** | A message under the title of the web form's success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as `{{ data.first_name }}`. | [optional] 
 **show_fill_again_button** | **Boolean** | Whether the web form's success screen has a "Fill out again" button, which clears the form so someone can fill it in again. | [optional] 
 **form_sections_in_order** | **Boolean** | Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers. | [optional] 
-**slack_webhook_url** | **String** | A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set. | [optional] 
 **defaults** | [**TemplateDefaultsInput**](TemplateDefaultsInput.md) | The default style of the template's fields. Setting it replaces the whole object. | [optional] 
 **field_dependencies** | [**[TemplateFieldDependencyInput]**](TemplateFieldDependencyInput.md) | The template's conditional logic rules. Setting them replaces all of the rules. | [optional] 
 **field_groups** | [**[FieldGroupInput]**](FieldGroupInput.md) | Changes to the settings of the template's field groups, each with the `name` of the group it changes. Settings left out keep their values, and groups left out are unchanged. | [optional] 

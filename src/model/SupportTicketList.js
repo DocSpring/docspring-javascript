@@ -17,7 +17,7 @@ import SupportTicket from './SupportTicket';
 /**
  * The SupportTicketList model module.
  * @module model/SupportTicketList
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SupportTicketList {
     /**

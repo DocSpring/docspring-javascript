@@ -19,7 +19,7 @@ import Typeface from './Typeface';
 /**
  * The TemplateDefaults model module.
  * @module model/TemplateDefaults
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateDefaults {
     /**

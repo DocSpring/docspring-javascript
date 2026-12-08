@@ -17,7 +17,7 @@ import TemplateVersionType from './TemplateVersionType';
 /**
  * The PublishTemplateVersionRequest model module.
  * @module model/PublishTemplateVersionRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class PublishTemplateVersionRequest {
     /**

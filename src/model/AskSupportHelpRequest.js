@@ -17,7 +17,7 @@ import SupportHelpTurn from './SupportHelpTurn';
 /**
  * The AskSupportHelpRequest model module.
  * @module model/AskSupportHelpRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class AskSupportHelpRequest {
     /**

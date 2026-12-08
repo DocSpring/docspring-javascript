@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The TemplateFormSection model module.
  * @module model/TemplateFormSection
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateFormSection {
     /**

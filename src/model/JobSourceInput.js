@@ -23,7 +23,7 @@ import UrlJobSource from './UrlJobSource';
 /**
  * The JobSourceInput model module.
  * @module model/JobSourceInput
- * @version 4.9.0
+ * @version 4.10.0
  */
 class JobSourceInput {
     /**

@@ -18,7 +18,7 @@ import OutputFormat from './OutputFormat';
 /**
  * The SubmissionInput model module.
  * @module model/SubmissionInput
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SubmissionInput {
     /**

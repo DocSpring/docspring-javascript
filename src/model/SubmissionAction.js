@@ -18,25 +18,27 @@ import SubmissionActionType from './SubmissionActionType';
 /**
  * The SubmissionAction model module.
  * @module model/SubmissionAction
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SubmissionAction {
     /**
      * Constructs a new <code>SubmissionAction</code>.
-     * An upload of a PDF to your storage, such as an S3 bucket, or an email action's email.
+     * An upload of a PDF to your storage, such as an S3 bucket, an email action's email, or a Slack notification's message.
      * @alias module:model/SubmissionAction
      * @extends Object
-     * @param id {String} The upload's ID.
+     * @param id {String} The ID of the upload, email or Slack message.
      * @param integration_id {String} The ID of the account integration it used.
-     * @param email_action_id {String} The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.
-     * @param state {module:model/SubmissionActionState} `pending` until the upload or email has run, then `processed`. `failed`: your storage or the email service rejected it. `error`: it failed in DocSpring.
-     * @param action_type {module:model/SubmissionActionType} The kind of storage, such as `aws_s3_upload` for an S3 bucket, or `email` for an email action's email.
-     * @param result_data {Object.<String, Object>} Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.
-     * @param error_message {String} Why the upload failed, when `state` is `failed` or `error`.
+     * @param email_action_id {String} The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.
+     * @param slack_notification_id {String} The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.
+     * @param event {String} The event a Slack notification posted the message for, such as `submission.processed` or `signature_request.completed`. Null for an upload or an email.
+     * @param state {module:model/SubmissionActionState} `pending` until the upload, email or Slack message has run, then `processed`. `failed`: your storage, the email service or Slack rejected it. `error`: it failed in DocSpring.
+     * @param action_type {module:model/SubmissionActionType} The kind of storage, such as `aws_s3_upload` for an S3 bucket, `email` for an email action's email, or `slack_webhook` for a Slack notification's message.
+     * @param result_data {Object.<String, Object>} Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the `message` that was posted and Slack's `response_code`, or `response_code` and `response_body` when Slack refused it, or only `skipped` when the Slack notification was deleted or turned off before the message was posted. The `message` is null when the submission's data is left out.
+     * @param error_message {String} Why the upload, email or Slack message failed, when `state` is `failed` or `error`, or why a Slack message was skipped.
      */
-    constructor(id, integration_id, email_action_id, state, action_type, result_data, error_message) { 
+    constructor(id, integration_id, email_action_id, slack_notification_id, event, state, action_type, result_data, error_message) { 
         
-        SubmissionAction.initialize(this, id, integration_id, email_action_id, state, action_type, result_data, error_message);
+        SubmissionAction.initialize(this, id, integration_id, email_action_id, slack_notification_id, event, state, action_type, result_data, error_message);
     }
 
     /**
@@ -44,10 +46,12 @@ class SubmissionAction {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, integration_id, email_action_id, state, action_type, result_data, error_message) { 
+    static initialize(obj, id, integration_id, email_action_id, slack_notification_id, event, state, action_type, result_data, error_message) { 
         obj['id'] = id;
         obj['integration_id'] = integration_id;
         obj['email_action_id'] = email_action_id;
+        obj['slack_notification_id'] = slack_notification_id;
+        obj['event'] = event;
         obj['state'] = state;
         obj['action_type'] = action_type;
         obj['result_data'] = result_data;
@@ -76,6 +80,12 @@ class SubmissionAction {
             }
             if (data.hasOwnProperty('email_action_id')) {
                 obj['email_action_id'] = ApiClient.convertToType(data['email_action_id'], 'String');
+            }
+            if (data.hasOwnProperty('slack_notification_id')) {
+                obj['slack_notification_id'] = ApiClient.convertToType(data['slack_notification_id'], 'String');
+            }
+            if (data.hasOwnProperty('event')) {
+                obj['event'] = ApiClient.convertToType(data['event'], 'String');
             }
             if (data.hasOwnProperty('state')) {
                 obj['state'] = ApiClient.convertToType(data['state'], SubmissionActionState);
@@ -118,6 +128,14 @@ class SubmissionAction {
             throw new Error("Expected the field `email_action_id` to be a primitive type in the JSON string but got " + data['email_action_id']);
         }
         // ensure the json data is a string
+        if (data['slack_notification_id'] && !(typeof data['slack_notification_id'] === 'string' || data['slack_notification_id'] instanceof String)) {
+            throw new Error("Expected the field `slack_notification_id` to be a primitive type in the JSON string but got " + data['slack_notification_id']);
+        }
+        // ensure the json data is a string
+        if (data['event'] && !(typeof data['event'] === 'string' || data['event'] instanceof String)) {
+            throw new Error("Expected the field `event` to be a primitive type in the JSON string but got " + data['event']);
+        }
+        // ensure the json data is a string
         if (data['error_message'] && !(typeof data['error_message'] === 'string' || data['error_message'] instanceof String)) {
             throw new Error("Expected the field `error_message` to be a primitive type in the JSON string but got " + data['error_message']);
         }
@@ -128,10 +146,10 @@ class SubmissionAction {
 
 }
 
-SubmissionAction.RequiredProperties = ["id", "integration_id", "email_action_id", "state", "action_type", "result_data", "error_message"];
+SubmissionAction.RequiredProperties = ["id", "integration_id", "email_action_id", "slack_notification_id", "event", "state", "action_type", "result_data", "error_message"];
 
 /**
- * The upload's ID.
+ * The ID of the upload, email or Slack message.
  * @member {String} id
  */
 SubmissionAction.prototype['id'] = undefined;
@@ -143,31 +161,43 @@ SubmissionAction.prototype['id'] = undefined;
 SubmissionAction.prototype['integration_id'] = undefined;
 
 /**
- * The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.
+ * The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.
  * @member {String} email_action_id
  */
 SubmissionAction.prototype['email_action_id'] = undefined;
 
 /**
- * `pending` until the upload or email has run, then `processed`. `failed`: your storage or the email service rejected it. `error`: it failed in DocSpring.
+ * The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.
+ * @member {String} slack_notification_id
+ */
+SubmissionAction.prototype['slack_notification_id'] = undefined;
+
+/**
+ * The event a Slack notification posted the message for, such as `submission.processed` or `signature_request.completed`. Null for an upload or an email.
+ * @member {String} event
+ */
+SubmissionAction.prototype['event'] = undefined;
+
+/**
+ * `pending` until the upload, email or Slack message has run, then `processed`. `failed`: your storage, the email service or Slack rejected it. `error`: it failed in DocSpring.
  * @member {module:model/SubmissionActionState} state
  */
 SubmissionAction.prototype['state'] = undefined;
 
 /**
- * The kind of storage, such as `aws_s3_upload` for an S3 bucket, or `email` for an email action's email.
+ * The kind of storage, such as `aws_s3_upload` for an S3 bucket, `email` for an email action's email, or `slack_webhook` for a Slack notification's message.
  * @member {module:model/SubmissionActionType} action_type
  */
 SubmissionAction.prototype['action_type'] = undefined;
 
 /**
- * Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.
+ * Where the PDF was uploaded, such as the S3 bucket and key. For an email: its `subject`, `recipients`, each with its `address`, `kind` (`to`, `cc` or `bcc`), `source`, `field` or `metadata` when the address came from one, and `status` (`sent`, `delivered`, `bounced`, `complained`, `skipped` and others), `sent_at`, `delivery`, and `files` (the files it sent: `pdf`, `docx`, `odt`). An email whose submission didn't meet the email action's `send_when` conditions has only `skipped`, `conditions_not_met`, and its state is `processed`. An email whose submission made none of the files the email action sends has `skipped`, `no_files` and the action's `file_formats`, and its state is `processed` too. When the submission's data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the `message` that was posted and Slack's `response_code`, or `response_code` and `response_body` when Slack refused it, or only `skipped` when the Slack notification was deleted or turned off before the message was posted. The `message` is null when the submission's data is left out.
  * @member {Object.<String, Object>} result_data
  */
 SubmissionAction.prototype['result_data'] = undefined;
 
 /**
- * Why the upload failed, when `state` is `failed` or `error`.
+ * Why the upload, email or Slack message failed, when `state` is `failed` or `error`, or why a Slack message was skipped.
  * @member {String} error_message
  */
 SubmissionAction.prototype['error_message'] = undefined;

@@ -20,7 +20,7 @@ import SignatureRequestState from './SignatureRequestState';
 /**
  * The SignatureRequest model module.
  * @module model/SignatureRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SignatureRequest {
     /**

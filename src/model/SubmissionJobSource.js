@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SubmissionJobSource model module.
  * @module model/SubmissionJobSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SubmissionJobSource {
     /**

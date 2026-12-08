@@ -53,7 +53,6 @@ Name | Type | Description | Notes
 **success_message** | **String** | A message under the title of the web form's success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as `{{ data.first_name }}`. | 
 **show_fill_again_button** | **Boolean** | Whether the web form's success screen has a "Fill out again" button, which clears the form so someone can fill it in again. | 
 **form_sections_in_order** | **Boolean** | Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers. | 
-**has_slack_webhook_url** | **Boolean** | Whether `slack_webhook_url` is set. | 
 **last_changed_by** | [**TemplateActor**](TemplateActor.md) | Who last changed the draft: a user in your account, an API token, or someone using the embedded template editor. Null if no change has been recorded. | 
 **defaults** | [**TemplateDefaults**](TemplateDefaults.md) |  | 
 **field_dependencies** | [**[TemplateFieldDependency]**](TemplateFieldDependency.md) | Conditional logic: each rule shows or hides its target fields, or makes them required, depending on the values of other fields. | 

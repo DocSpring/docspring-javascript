@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The SupportHelpSource model module.
  * @module model/SupportHelpSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class SupportHelpSource {
     /**

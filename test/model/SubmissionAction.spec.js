@@ -72,6 +72,18 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property slack_notification_id (base name: "slack_notification_id")', function() {
+      // uncomment below and update the code to test the property slack_notification_id
+      //var instance = new DocSpring.SubmissionAction();
+      //expect(instance).to.be();
+    });
+
+    it('should have the property event (base name: "event")', function() {
+      // uncomment below and update the code to test the property event
+      //var instance = new DocSpring.SubmissionAction();
+      //expect(instance).to.be();
+    });
+
     it('should have the property state (base name: "state")', function() {
       // uncomment below and update the code to test the property state
       //var instance = new DocSpring.SubmissionAction();

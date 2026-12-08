@@ -144,6 +144,12 @@
       //expect(instance).to.be();
     });
 
+    it('should have the property slack_notification_id (base name: "slack_notification_id")', function() {
+      // uncomment below and update the code to test the property slack_notification_id
+      //var instance = new DocSpring.ErrorInfo();
+      //expect(instance).to.be();
+    });
+
   });
 
 }));

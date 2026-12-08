@@ -32,7 +32,7 @@ import Typeface from './Typeface';
 /**
  * The Field model module.
  * @module model/Field
- * @version 4.9.0
+ * @version 4.10.0
  */
 class Field {
     /**

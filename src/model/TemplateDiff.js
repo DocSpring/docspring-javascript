@@ -18,7 +18,7 @@ import TemplateFieldChanges from './TemplateFieldChanges';
 /**
  * The TemplateDiff model module.
  * @module model/TemplateDiff
- * @version 4.9.0
+ * @version 4.10.0
  */
 class TemplateDiff {
     /**

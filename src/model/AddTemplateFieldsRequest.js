@@ -17,7 +17,7 @@ import FieldInput from './FieldInput';
 /**
  * The AddTemplateFieldsRequest model module.
  * @module model/AddTemplateFieldsRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class AddTemplateFieldsRequest {
     /**

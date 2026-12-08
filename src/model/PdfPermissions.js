@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The PdfPermissions model module.
  * @module model/PdfPermissions
- * @version 4.9.0
+ * @version 4.10.0
  */
 class PdfPermissions {
     /**

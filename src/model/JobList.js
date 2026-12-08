@@ -17,7 +17,7 @@ import Job from './Job';
 /**
  * The JobList model module.
  * @module model/JobList
- * @version 4.9.0
+ * @version 4.10.0
  */
 class JobList {
     /**

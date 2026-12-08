@@ -282,12 +282,6 @@
       //expect(instance).to.be();
     });
 
-    it('should have the property slack_webhook_url (base name: "slack_webhook_url")', function() {
-      // uncomment below and update the code to test the property slack_webhook_url
-      //var instance = new DocSpring.CreateTemplateRequest();
-      //expect(instance).to.be();
-    });
-
     it('should have the property defaults (base name: "defaults")', function() {
       // uncomment below and update the code to test the property defaults
       //var instance = new DocSpring.CreateTemplateRequest();

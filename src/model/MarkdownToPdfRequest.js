@@ -19,7 +19,7 @@ import JobSourceInput from './JobSourceInput';
 /**
  * The MarkdownToPdfRequest model module.
  * @module model/MarkdownToPdfRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class MarkdownToPdfRequest {
     /**

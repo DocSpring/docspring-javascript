@@ -1206,6 +1206,96 @@ export default {
         }
       }
     },
+    "createAccountSlackNotification": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "template_ids": {
+              "type": "array",
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "[^ \t\n\u000b\f\r   -     　]",
+                "x-pattern-message": "can't be blank"
+              }
+            },
+            "folder_ids": {
+              "type": "array",
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "[^ \t\n\u000b\f\r   -     　]",
+                "x-pattern-message": "can't be blank"
+              }
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 512
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "webhook_url": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "submission.processed",
+                  "submission.failed",
+                  "submission.declined",
+                  "signature_request.sent",
+                  "signature_request.viewed",
+                  "signature_request.completed",
+                  "signature_request.declined",
+                  "signature_request.email_bounced"
+                ]
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "include_links": {
+              "type": "boolean"
+            },
+            "submission_type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "test",
+                "all"
+              ]
+            },
+            "failure_notifications_enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "webhook_url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
     "createCombinedPdf": {
       "query": {
         "wait": {
@@ -1635,6 +1725,76 @@ export default {
               ]
             }
           },
+          "additionalProperties": false
+        }
+      }
+    },
+    "createSlackNotification": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 512
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "webhook_url": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "submission.processed",
+                  "submission.failed",
+                  "submission.declined",
+                  "signature_request.sent",
+                  "signature_request.viewed",
+                  "signature_request.completed",
+                  "signature_request.declined",
+                  "signature_request.email_bounced"
+                ]
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "include_links": {
+              "type": "boolean"
+            },
+            "submission_type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "test",
+                "all"
+              ]
+            },
+            "failure_notifications_enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "webhook_url"
+          ],
           "additionalProperties": false
         }
       }
@@ -2227,13 +2387,6 @@ export default {
             },
             "form_sections_in_order": {
               "type": "boolean"
-            },
-            "slack_webhook_url": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uri"
             },
             "defaults": {
               "type": "object",
@@ -3047,12 +3200,15 @@ export default {
       }
     },
     "deleteAccountEmailAction": {},
+    "deleteAccountSlackNotification": {},
     "deleteCustomFile": {},
     "deleteEmailAction": {},
     "deleteEmailActionCustomization": {},
     "deleteEmailDomain": {},
     "deleteFolder": {},
     "deleteJob": {},
+    "deleteSlackNotification": {},
+    "deleteSlackNotificationCustomization": {},
     "deleteTemplate": {
       "query": {
         "version": {
@@ -3410,6 +3566,7 @@ export default {
     },
     "generateSubmissionPreview": {},
     "getAccountEmailAction": {},
+    "getAccountSlackNotification": {},
     "getCombinedPdf": {},
     "getCustomFile": {},
     "getEmailAction": {},
@@ -3418,6 +3575,7 @@ export default {
     "getJob": {},
     "getPresignUrl": {},
     "getSignatureRequest": {},
+    "getSlackNotification": {},
     "getSubmission": {},
     "getSubmissionBatch": {
       "query": {
@@ -3822,6 +3980,26 @@ export default {
         }
       }
     },
+    "listAccountSlackNotifications": {
+      "query": {
+        "limit": {
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "cursor": {
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          }
+        }
+      }
+    },
     "listCombinedPdfs": {
       "query": {
         "limit": {
@@ -3954,6 +4132,26 @@ export default {
             ]
           }
         },
+        "limit": {
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "cursor": {
+          "required": false,
+          "schema": {
+            "type": "string",
+            "pattern": "[^ \t\n\u000b\f\r   -     　]",
+            "x-pattern-message": "can't be blank"
+          }
+        }
+      }
+    },
+    "listSlackNotifications": {
+      "query": {
         "limit": {
           "required": false,
           "schema": {
@@ -5129,7 +5327,9 @@ export default {
         }
       }
     },
+    "sendAccountSlackNotificationTestMessage": {},
     "sendEmailActionTestEmail": {},
+    "sendSlackNotificationTestMessage": {},
     "sendSupportFeedback": {
       "body": {
         "mediaType": "application/json",
@@ -5590,6 +5790,94 @@ export default {
                 }
               },
               "additionalProperties": false
+            },
+            "failure_notifications_enabled": {
+              "type": "boolean"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      }
+    },
+    "updateAccountSlackNotification": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "template_ids": {
+              "type": "array",
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "[^ \t\n\u000b\f\r   -     　]",
+                "x-pattern-message": "can't be blank"
+              }
+            },
+            "folder_ids": {
+              "type": "array",
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "[^ \t\n\u000b\f\r   -     　]",
+                "x-pattern-message": "can't be blank"
+              }
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 512
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "webhook_url": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "submission.processed",
+                  "submission.failed",
+                  "submission.declined",
+                  "signature_request.sent",
+                  "signature_request.viewed",
+                  "signature_request.completed",
+                  "signature_request.declined",
+                  "signature_request.email_bounced"
+                ]
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "include_links": {
+              "type": "boolean"
+            },
+            "submission_type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "test",
+                "all"
+              ]
             },
             "failure_notifications_enabled": {
               "type": "boolean"
@@ -6083,6 +6371,125 @@ export default {
         }
       }
     },
+    "updateSlackNotification": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 512
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "webhook_url": {
+              "type": "string",
+              "format": "uri",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "submission.processed",
+                  "submission.failed",
+                  "submission.declined",
+                  "signature_request.sent",
+                  "signature_request.viewed",
+                  "signature_request.completed",
+                  "signature_request.declined",
+                  "signature_request.email_bounced"
+                ]
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "include_links": {
+              "type": "boolean"
+            },
+            "submission_type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "test",
+                "all"
+              ]
+            },
+            "failure_notifications_enabled": {
+              "type": "boolean"
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      }
+    },
+    "updateSlackNotificationCustomization": {
+      "body": {
+        "mediaType": "application/json",
+        "required": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "submission.processed",
+                  "submission.failed",
+                  "submission.declined",
+                  "signature_request.sent",
+                  "signature_request.viewed",
+                  "signature_request.completed",
+                  "signature_request.declined",
+                  "signature_request.email_bounced"
+                ]
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "include_links": {
+              "type": "boolean"
+            },
+            "submission_type": {
+              "type": "string",
+              "enum": [
+                "live",
+                "test",
+                "all"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
     "updateTemplate": {
       "body": {
         "mediaType": "application/json",
@@ -6330,13 +6737,6 @@ export default {
             },
             "form_sections_in_order": {
               "type": "boolean"
-            },
-            "slack_webhook_url": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uri"
             },
             "defaults": {
               "type": "object",
@@ -8277,10 +8677,13 @@ export default {
     "DELETE /email_domains/{email_domain_id}": "deleteEmailDomain",
     "DELETE /folders/{folder_id}": "deleteFolder",
     "DELETE /jobs/{job_id}": "deleteJob",
+    "DELETE /slack_notifications/{slack_notification_id}": "deleteAccountSlackNotification",
     "DELETE /submissions/{submission_id}": "expireSubmission",
     "DELETE /templates/{template_id}": "deleteTemplate",
     "DELETE /templates/{template_id}/email_actions/{email_action_id}": "deleteEmailAction",
     "DELETE /templates/{template_id}/email_actions/{email_action_id}/customization": "deleteEmailActionCustomization",
+    "DELETE /templates/{template_id}/slack_notifications/{slack_notification_id}": "deleteSlackNotification",
+    "DELETE /templates/{template_id}/slack_notifications/{slack_notification_id}/customization": "deleteSlackNotificationCustomization",
     "DELETE /webhooks/{webhook_id}": "deleteWebhook",
     "GET /authentication": "testAuthentication",
     "GET /combined_pdfs": "listCombinedPdfs",
@@ -8296,6 +8699,8 @@ export default {
     "GET /jobs": "listJobs",
     "GET /jobs/{job_id}": "getJob",
     "GET /signature_requests/{signature_request_id}": "getSignatureRequest",
+    "GET /slack_notifications": "listAccountSlackNotifications",
+    "GET /slack_notifications/{slack_notification_id}": "getAccountSlackNotification",
     "GET /submissions": "listSubmissions",
     "GET /submissions/batches/{submission_batch_id}": "getSubmissionBatch",
     "GET /submissions/{submission_id}": "getSubmission",
@@ -8312,6 +8717,8 @@ export default {
     "GET /templates/{template_id}/page_images": "getTemplatePageImages",
     "GET /templates/{template_id}/previews/{preview_id}": "getTemplatePreview",
     "GET /templates/{template_id}/schema": "getTemplateSchema",
+    "GET /templates/{template_id}/slack_notifications": "listSlackNotifications",
+    "GET /templates/{template_id}/slack_notifications/{slack_notification_id}": "getSlackNotification",
     "GET /templates/{template_id}/submissions": "listTemplateSubmissions",
     "GET /uploads/presign": "getPresignUrl",
     "GET /webhooks": "listWebhooks",
@@ -8341,6 +8748,8 @@ export default {
     "POST /jobs/watermark_pdf": "watermarkPdf",
     "POST /signature_requests/{signature_request_id}/events": "createSignatureRequestEvent",
     "POST /signature_requests/{signature_request_id}/tokens": "createSignatureRequestToken",
+    "POST /slack_notifications": "createAccountSlackNotification",
+    "POST /slack_notifications/{slack_notification_id}/test_message": "sendAccountSlackNotificationTestMessage",
     "POST /submissions/batches": "createSubmissionBatch",
     "POST /submissions/{submission_id}/generate_files": "generateSubmissionFiles",
     "POST /submissions/{submission_id}/generate_preview": "generateSubmissionPreview",
@@ -8360,17 +8769,22 @@ export default {
     "POST /templates/{template_id}/previews": "createTemplatePreview",
     "POST /templates/{template_id}/publish_version": "publishTemplateVersion",
     "POST /templates/{template_id}/restore_version": "restoreTemplateVersion",
+    "POST /templates/{template_id}/slack_notifications": "createSlackNotification",
+    "POST /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message": "sendSlackNotificationTestMessage",
     "POST /templates/{template_id}/submissions": "createSubmission",
     "POST /templates/{template_id}/submissions/validate": "validateSubmission",
     "POST /webhooks": "createWebhook",
     "PUT /email_actions/{email_action_id}": "updateAccountEmailAction",
     "PUT /signature_requests/{signature_request_id}": "updateSignatureRequest",
+    "PUT /slack_notifications/{slack_notification_id}": "updateAccountSlackNotification",
     "PUT /templates/{template_id}": "updateTemplate",
     "PUT /templates/{template_id}/document": "updateTemplateDocument",
     "PUT /templates/{template_id}/document/upload": "uploadTemplateDocument",
     "PUT /templates/{template_id}/email_actions/{email_action_id}": "updateEmailAction",
     "PUT /templates/{template_id}/email_actions/{email_action_id}/customization": "updateEmailActionCustomization",
     "PUT /templates/{template_id}/fields": "updateTemplateFields",
+    "PUT /templates/{template_id}/slack_notifications/{slack_notification_id}": "updateSlackNotification",
+    "PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization": "updateSlackNotificationCustomization",
     "PUT /webhooks/{webhook_id}": "updateWebhook"
   },
   "components": {

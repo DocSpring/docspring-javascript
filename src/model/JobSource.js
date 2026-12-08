@@ -17,7 +17,7 @@ import JobSourceType from './JobSourceType';
 /**
  * The JobSource model module.
  * @module model/JobSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class JobSource {
     /**

@@ -17,7 +17,7 @@ import CustomFile from './CustomFile';
 /**
  * The CustomFileList model module.
  * @module model/CustomFileList
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CustomFileList {
     /**

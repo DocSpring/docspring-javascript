@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The FieldRangeCondition model module.
  * @module model/FieldRangeCondition
- * @version 4.9.0
+ * @version 4.10.0
  */
 class FieldRangeCondition {
     /**

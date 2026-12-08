@@ -108,6 +108,16 @@
         done();
       });
     });
+    describe('createAccountSlackNotification', function() {
+      it('should call createAccountSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test createAccountSlackNotification
+        //instance.createAccountSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('createCombinedPdf', function() {
       it('should call createCombinedPdf successfully', function(done) {
         //uncomment below and update the code to test createCombinedPdf
@@ -172,6 +182,16 @@
       it('should call createSignatureRequestToken successfully', function(done) {
         //uncomment below and update the code to test createSignatureRequestToken
         //instance.createSignatureRequestToken(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('createSlackNotification', function() {
+      it('should call createSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test createSlackNotification
+        //instance.createSlackNotification(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -248,6 +268,16 @@
         done();
       });
     });
+    describe('deleteAccountSlackNotification', function() {
+      it('should call deleteAccountSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test deleteAccountSlackNotification
+        //instance.deleteAccountSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('deleteCustomFile', function() {
       it('should call deleteCustomFile successfully', function(done) {
         //uncomment below and update the code to test deleteCustomFile
@@ -302,6 +332,26 @@
       it('should call deleteJob successfully', function(done) {
         //uncomment below and update the code to test deleteJob
         //instance.deleteJob(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('deleteSlackNotification', function() {
+      it('should call deleteSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test deleteSlackNotification
+        //instance.deleteSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('deleteSlackNotificationCustomization', function() {
+      it('should call deleteSlackNotificationCustomization successfully', function(done) {
+        //uncomment below and update the code to test deleteSlackNotificationCustomization
+        //instance.deleteSlackNotificationCustomization(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -408,6 +458,16 @@
         done();
       });
     });
+    describe('getAccountSlackNotification', function() {
+      it('should call getAccountSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test getAccountSlackNotification
+        //instance.getAccountSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('getCombinedPdf', function() {
       it('should call getCombinedPdf successfully', function(done) {
         //uncomment below and update the code to test getCombinedPdf
@@ -482,6 +542,16 @@
       it('should call getSignatureRequest successfully', function(done) {
         //uncomment below and update the code to test getSignatureRequest
         //instance.getSignatureRequest(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('getSlackNotification', function() {
+      it('should call getSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test getSlackNotification
+        //instance.getSlackNotification(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -628,6 +698,16 @@
         done();
       });
     });
+    describe('listAccountSlackNotifications', function() {
+      it('should call listAccountSlackNotifications successfully', function(done) {
+        //uncomment below and update the code to test listAccountSlackNotifications
+        //instance.listAccountSlackNotifications(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('listCombinedPdfs', function() {
       it('should call listCombinedPdfs successfully', function(done) {
         //uncomment below and update the code to test listCombinedPdfs
@@ -682,6 +762,16 @@
       it('should call listJobs successfully', function(done) {
         //uncomment below and update the code to test listJobs
         //instance.listJobs(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('listSlackNotifications', function() {
+      it('should call listSlackNotifications successfully', function(done) {
+        //uncomment below and update the code to test listSlackNotifications
+        //instance.listSlackNotifications(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -888,10 +978,30 @@
         done();
       });
     });
+    describe('sendAccountSlackNotificationTestMessage', function() {
+      it('should call sendAccountSlackNotificationTestMessage successfully', function(done) {
+        //uncomment below and update the code to test sendAccountSlackNotificationTestMessage
+        //instance.sendAccountSlackNotificationTestMessage(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('sendEmailActionTestEmail', function() {
       it('should call sendEmailActionTestEmail successfully', function(done) {
         //uncomment below and update the code to test sendEmailActionTestEmail
         //instance.sendEmailActionTestEmail(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('sendSlackNotificationTestMessage', function() {
+      it('should call sendSlackNotificationTestMessage successfully', function(done) {
+        //uncomment below and update the code to test sendSlackNotificationTestMessage
+        //instance.sendSlackNotificationTestMessage(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});
@@ -938,6 +1048,16 @@
         done();
       });
     });
+    describe('updateAccountSlackNotification', function() {
+      it('should call updateAccountSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test updateAccountSlackNotification
+        //instance.updateAccountSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
     describe('updateEmailAction', function() {
       it('should call updateEmailAction successfully', function(done) {
         //uncomment below and update the code to test updateEmailAction
@@ -962,6 +1082,26 @@
       it('should call updateSignatureRequest successfully', function(done) {
         //uncomment below and update the code to test updateSignatureRequest
         //instance.updateSignatureRequest(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('updateSlackNotification', function() {
+      it('should call updateSlackNotification successfully', function(done) {
+        //uncomment below and update the code to test updateSlackNotification
+        //instance.updateSlackNotification(function(error) {
+        //  if (error) throw error;
+        //expect().to.be();
+        //});
+        done();
+      });
+    });
+    describe('updateSlackNotificationCustomization', function() {
+      it('should call updateSlackNotificationCustomization successfully', function(done) {
+        //uncomment below and update the code to test updateSlackNotificationCustomization
+        //instance.updateSlackNotificationCustomization(function(error) {
         //  if (error) throw error;
         //expect().to.be();
         //});

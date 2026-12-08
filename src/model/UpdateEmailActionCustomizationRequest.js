@@ -20,7 +20,7 @@ import EmailActionSubmissionType from './EmailActionSubmissionType';
 /**
  * The UpdateEmailActionCustomizationRequest model module.
  * @module model/UpdateEmailActionCustomizationRequest
- * @version 4.9.0
+ * @version 4.10.0
  */
 class UpdateEmailActionCustomizationRequest {
     /**

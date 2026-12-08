@@ -19,7 +19,7 @@ import EmailDomainState from './EmailDomainState';
 /**
  * The EmailDomain model module.
  * @module model/EmailDomain
- * @version 4.9.0
+ * @version 4.10.0
  */
 class EmailDomain {
     /**

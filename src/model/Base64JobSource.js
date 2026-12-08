@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The Base64JobSource model module.
  * @module model/Base64JobSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class Base64JobSource {
     /**

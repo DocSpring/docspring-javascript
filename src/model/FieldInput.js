@@ -32,7 +32,7 @@ import Typeface from './Typeface';
 /**
  * The FieldInput model module.
  * @module model/FieldInput
- * @version 4.9.0
+ * @version 4.10.0
  */
 class FieldInput {
     /**

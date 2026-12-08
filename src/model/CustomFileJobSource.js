@@ -16,7 +16,7 @@ import ApiClient from '../ApiClient';
 /**
  * The CustomFileJobSource model module.
  * @module model/CustomFileJobSource
- * @version 4.9.0
+ * @version 4.10.0
  */
 class CustomFileJobSource {
     /**

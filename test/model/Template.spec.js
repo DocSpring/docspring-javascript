@@ -348,12 +348,6 @@
       //expect(instance).to.be();
     });
 
-    it('should have the property has_slack_webhook_url (base name: "has_slack_webhook_url")', function() {
-      // uncomment below and update the code to test the property has_slack_webhook_url
-      //var instance = new DocSpring.Template();
-      //expect(instance).to.be();
-    });
-
     it('should have the property last_changed_by (base name: "last_changed_by")', function() {
       // uncomment below and update the code to test the property last_changed_by
       //var instance = new DocSpring.Template();
